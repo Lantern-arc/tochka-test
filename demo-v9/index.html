@@ -108,6 +108,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .v9-demo-banner p{margin:2px 0 0}
 .v9-demo-banner details{margin-top:8px}
 .v9-evidence {color:#f7f2ff;line-height:1.55}
+.v9-initial .v9-evidence {margin-top:0}
+.v9-review-note {margin:18px 0 12px}
+.v9-final-prompt {margin:22px 0 10px;font-size:1.1rem;line-height:1.35}
 .v9-results,.v9-result-panel {font-family:"Study Manrope",Arial,sans-serif; color:#fbf7ff}
 .v9-results {background:#17102d;border-color:#65469e;padding:clamp(16px,4vw,28px)}
 .v9-results h1 {font-size:clamp(35px,8.5vw,54px);line-height:1.04;letter-spacing:-.045em;margin:0 0 14px;font-weight:800}
@@ -140,12 +143,10 @@ function checkStart(){document.getElementById('start').disabled=!(document.getEl
 function startStudy(){checkStart();if(document.getElementById('start').disabled)return;age=document.getElementById('age').value;sex=document.getElementById('sex').value;init();ready()}
 function exitStudy(){if(!confirm('Прекратить прохождение? Ответы этого сеанса будут удалены.'))return;stopComments();clearTimeout(timer);records=[];gse=[];trials=[];age='';sex='';phase='exit';document.getElementById('exit').hidden=true;app.innerHTML=`<div class="card"><h1>Участие завершено</h1><p>Ответы этого сеанса удалены.</p><p>Спасибо за участие.</p><button class="primary" onclick="intro()">На начальный экран</button></div>`;window.scrollTo(0,0)}
 function answers(t,fn){return `<div class="choice">${t.opts.map((o,i)=>`<button onclick="${fn}(${i})">${o}</button>`).join('')}</div>`}
-function initial(){phase='initial';let t=trials[idx];base(`<div class="card"><div class="tag">${({memory:'Память',fact:'Оценка информации'}[t.kind]||v9VisualLabels[t.kind])}</div><h2>${t.q}</h2>${info(t)}${answers(t,'pickFirst')}</div>`)}
 function pickFirst(a){if(phase!=='initial')return;first=a;phase='confidence';base(`<div class="card"><h2>Насколько ты уверен в ответе?</h2><p class="muted">Твой ответ: ${trials[idx].opts[a]}</p><div class="confidence">${['Скорее угадываю','Не очень уверен','Скорее уверен','Полностью уверен'].map((s,i)=>`<button onclick="pickConfidence(${i+1})">${s}</button>`).join('')}</div></div>`)}
 function stopComments(){clearInterval(commentTimer);commentTimer=null}
 function startComments(t){stopComments();commentSeen=[];commentDeck=t.comments;let el=document.getElementById('feed');if(!el)return;for(let c of commentDeck){let d=document.createElement('div');d.className='static-comment';let avatar=document.createElement('span');avatar.className='mini-avatar';avatar.textContent=c.name[0].toUpperCase();let body=document.createElement('div');body.className='comment-body';let name=document.createElement('small');name.textContent='@'+c.name;let msg=document.createElement('div');msg.textContent=c.text;let likes=document.createElement('span');likes.className='comment-likes';let heart=document.createElement('b');heart.textContent='♥';likes.append(heart,document.createTextNode(' '+c.likes));body.append(name,msg,likes);d.append(avatar,body);el.append(d);commentSeen.push({...c,ms:0})}}
 
-function pickConfidence(c){if(phase!=='confidence')return;confidence=c;phase='advice';let t=trials[idx];commentSeen=[];adviceAt=performance.now();base(`<div class="card"><h2>Твой окончательный ответ</h2><p>${t.q}</p><div class="first-answer"><small>Твой первый ответ</small><strong>${t.opts[first]}</strong></div>${social(t)}${answers(t,'finish')}</div>`);if(['comments','both'].includes(t.channel))startComments(t)}
 const gseItems=[
 'Если я как следует постараюсь, то я всегда найду решение даже сложным проблемам.',
 'Если мне что-либо мешает, то я всё же нахожу пути достижения своей цели.',
@@ -3014,11 +3015,13 @@ var qrcode = function() {
     return qrcode;
 }));
 
-const v9VisualLabels = {dots:'Зрительная оценка',lines:'Сравнение отрезков',areas:'Сравнение фигур',memory:'Внимание и память'};
 const v9MemoryColors = {'Красный':'#b8314a','Синий':'#285cad','Зелёный':'#238253','Жёлтый':'#e8b829'};
 
-function info(trial) {
-  return trial.kind === 'fact' ? '<div class="poll v9-evidence">'+trial.stimulus.evidence+'</div>' : '';
+function initial() {
+  const trial = trials[idx];
+  phase = 'initial';
+  const evidence = trial.kind === 'fact' ? `<div class="poll v9-evidence">${trial.stimulus.evidence}</div>` : '';
+  base(`<div class="card v9-initial">${evidence}<h2>${trial.q}</h2>${answers(trial,'pickFirst')}</div>`);
 }
 
 function v9Svg(width,height,body,label) {
@@ -3068,7 +3071,7 @@ function ready() {
   first = '';
   confidence = 0;
   commentSeen = [];
-  base('<div class="card"><div class="tag">'+v9VisualLabels[t.kind]+'</div><h2>'+
+  base('<div class="card"><h2>'+
     (memory ? 'Рассмотри изображение' : t.q)+'</h2><p>'+guide+'</p><button class="primary" onclick="showMemory()">Показать</button></div>');
 }
 
@@ -3087,17 +3090,28 @@ function showMemory() {
 }
 
 function social(t) {
-  if (t.condition === 'C') return '<p class="muted">Можно ещё раз обдумать свой ответ.</p>';
-  const pollIntro = pollIntroduced ? '' :
-    '<p class="social-intro">Посмотри, как на этот вопрос отвечали другие участники исследования.</p>';
-  const commentIntro = commentsIntroduced ? '' :
-    '<p class="social-intro">Здесь можно прочитать комментарии других участников к этому заданию.</p>';
-  pollIntroduced = commentsIntroduced = true;
   const bars = t.opts.map((option,i) => '<div class="pollrow"><span>'+option+'</span><strong>'+t.poll[i]+
     '%</strong></div><div class="bar"><i style="width:'+t.poll[i]+'%"></i></div>').join('');
-  return '<div class="poll">'+pollIntro+'<div class="pollHead"><span class="avatar">↗</span><strong>Как отвечали другие</strong></div>'+
-    bars+'</div><div class="poll">'+commentIntro+'<div class="feed-title"><strong>Комментарии</strong><small>5 комментариев</small></div>'+
+  return '<div class="poll"><div class="pollHead"><span class="avatar">↗</span><strong>Как отвечали другие участники</strong></div>'+
+    bars+'</div><div class="poll"><div class="feed-title"><strong>Комментарии</strong><small>5 комментариев</small></div>'+
     '<div class="static-feed" id="feed" aria-label="Комментарии"></div></div>';
+}
+
+function pickConfidence(value) {
+  if (phase !== 'confidence') return;
+  confidence = value;
+  phase = 'advice';
+  commentSeen = [];
+  const trial = trials[idx];
+  const hasSocial = trial.condition !== 'C';
+  const information = hasSocial
+    ? '<p class="v9-review-note">Перед окончательным ответом — немного дополнительной информации</p>'+social(trial)
+    : '<p class="muted v9-review-note">Можно ещё раз обдумать свой ответ.</p>';
+  base(`<div class="card v9-advice"><h2>${trial.q}</h2>
+    <div class="first-answer"><small>Твой первоначальный ответ</small><strong>${trial.opts[first]}</strong></div>
+    ${information}<h3 class="v9-final-prompt">Итак, твой окончательный ответ?</h3>
+    ${answers(trial,'finish')}</div>`);
+  if (hasSocial) startComments(trial);
 }
 
 function renderV9Closing(step) {
