@@ -107,9 +107,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .v9-demo-banner{margin-bottom:12px}
 .v9-demo-banner p{margin:2px 0 0}
 .v9-demo-banner details{margin-top:8px}
-.v9-evidence {display:grid;gap:9px;color:#f7f2ff;line-height:1.55}
-.v9-evidence > p {margin:0}
-.v9-initial .v9-evidence {margin-top:0}
+.v9-evidence {display:grid;gap:14px;margin-bottom:18px;color:#f7f2ff;line-height:1.5}
+.v9-evidence p {margin:0}
+.v9-fact-variants {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v9-fact-variant {min-width:0;display:grid;align-content:start;gap:6px;padding:12px;background:#242734;border:1px solid var(--line);border-radius:12px}
+.v9-fact-variant .v9-fact-label {color:var(--accent);font-weight:700;margin-bottom:2px}
+@media(max-width:340px) {.v9-fact-variants {grid-template-columns:1fr}}
 .v9-review-note {margin:18px 0 12px}
 .v9-final-prompt {margin:22px 0 10px;font-size:1.1rem;line-height:1.35}
 .v9-results,.v9-result-panel {font-family:"Study Manrope",Arial,sans-serif; color:#fbf7ff}
@@ -3048,17 +3051,59 @@ var qrcode = function() {
 }));
 
 const v9MemoryColors = {'Красный':'#b8314a','Синий':'#285cad','Зелёный':'#238253','Жёлтый':'#e8b829'};
+const v9MinuteForms = {one:'минута',few:'минуты',many:'минут',other:'минуты'};
+const v9RussianPlural = new Intl.PluralRules('ru');
+const v9Minutes = value => value+' '+v9MinuteForms[v9RussianPlural.select(value)];
+
+const v9FactLayouts = {
+  bus:{
+    label:'Человек', offset:1,
+    intro:'Два человека одновременно отправились из одного места в другое. Часть пути каждый из них проехал на автобусе, а часть прошёл пешком.',
+    outro:'Никто из них не делал дополнительных остановок по пути.',
+    rows:([bus,walk]) => ['На автобусе — '+v9Minutes(bus)+'.','Пешком — '+v9Minutes(walk)+'.']
+  },
+  probability:{
+    label:'Набор',
+    rows:([red,blue]) => ['Красных жетонов — '+red+'.','Синих жетонов — '+blue+'.']
+  },
+  discount:{
+    label:'Куртка', offset:1,
+    rows:([first,second]) => second === undefined ? ['Одна скидка — '+first+'%.'] :
+      ['Сначала скидка — '+first+'%.','Затем ещё '+second+'% от уже сниженной цены.']
+  },
+  shares:{
+    label:'Участник',
+    rows:([correct,total]) => ['Правильных ответов — '+correct+'.','Всего вопросов — '+total+'.']
+  },
+  price:{
+    label:'Упаковка',
+    rows:([count,price]) => [price+' ₽',count+' батончиков']
+  }
+};
 
 function initial() {
   const trial = trials[idx];
   phase = 'initial';
-  const evidence = trial.kind === 'fact' ? factEvidence(trial.stimulus.evidence) : '';
+  const evidence = trial.kind === 'fact' ? factEvidence(trial) : '';
   base(`<div class="card v9-initial">${evidence}<h2>${trial.q}</h2>${answers(trial,'pickFirst')}</div>`);
 }
 
-function factEvidence(evidence) {
-  const paragraphs = evidence.split(/(?:<br>)+/).map(text => `<p>${text}</p>`).join('\n');
-  return `<div class="poll v9-evidence">${paragraphs}</div>`;
+function factEvidence(trial) {
+  const blocks = trial.stimulus.evidence.split(/(?:<br>)+/);
+  const layout = v9FactLayouts[trial.task];
+  const paragraphs = lines => lines.map(text => `<p>${text}</p>`).join('');
+  if (!layout) return `<div class="v9-evidence">${paragraphs(blocks)}</div>`;
+
+  // Read the values from the saved stimulus so the layout stays tied to the trial plan.
+  const offset = layout.offset ?? 0;
+  const intro = layout.intro ? [layout.intro] : blocks.slice(0,offset);
+  const outro = layout.outro ? [layout.outro] : blocks.slice(offset+2);
+  const variants = trial.opts.map((option,i) => {
+    const values = blocks[offset+i].match(/\d+/g);
+    return `<div class="v9-fact-variant"><p class="v9-fact-label">${layout.label} ${option}</p>
+      ${paragraphs(layout.rows(values))}</div>`;
+  }).join('');
+  return `<div class="v9-evidence">${paragraphs(intro)}<div class="v9-fact-variants">${variants}</div>${paragraphs(outro)}</div>`;
 }
 
 function v9Svg(width,height,body,label) {
