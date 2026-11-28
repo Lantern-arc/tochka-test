@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Точка зрения — проверка доставки</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:38rem;margin:3rem auto;padding:0 1rem}
+input,button{display:block;font:inherit;margin:0.7rem 0}button{padding:0.5rem 1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head>
+<body><h1>Проверка доставки</h1>
+<p>Тестовое окружение. Для двух одинаковых отправок выберите подготовленный файл fixture.json.</p>
+<label for="fixture">Синтетический пакет</label><input id="fixture" type="file" accept=".json,application/json">
+<button id="run" type="button" disabled>Отправить пакет дважды</button>
+<pre id="result" role="status" aria-live="polite"></pre>
+<script>
+const StudyTransport = (() => {
+  function validReceiptDate(value) {
+    if (typeof value !== 'string' || value.length !== 24) return false;
+    const timestamp = Date.parse(value);
+    return Number.isFinite(timestamp) && new Date(timestamp).toISOString() === value;
+  }
+
+  async function send(endpoint, mode, row) {
+    const abort = new AbortController();
+    const deadline = setTimeout(() => abort.abort(),15000);
+    try {
+      const response = await fetch(endpoint,{
+        method:'POST', mode:'cors', credentials:'omit', redirect:'follow', cache:'no-store',
+        headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:row.payload, signal:abort.signal
+      });
+      if (!response.ok) return null;
+      const ack = await response.json();
+      if (!ack || ack.session_id !== row.id || ack.payload_hash !== row.hash || ack.collection_mode !== mode) return null;
+      if (['conflict','invalid'].includes(ack.status)) return ack;
+      return ['ok','existing'].includes(ack.status) && validReceiptDate(ack.receipt) ? ack : null;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(deadline);
+    }
+  }
+
+  return {send};
+})();
+
+const config = {"endpoint":"https://script.google.com/macros/s/AKfycbwX7aF0md6pgFoNepKQqbi-Am-qjBZi2epfDgkDux82dfYpef_mdwS8XSVGlWUTiY2q/exec?route=synthetic","id":"44b360db-afaf-4157-8d09-a89e23d5bfaf","hash":"21b0e7bf8561069bd0b1528b8605d24a32ba4a9fbc10c18bfb125956bc1ad3c1","maxBytes":120000};
+const input = document.querySelector('#fixture');
+const run = document.querySelector('#run');
+const result = document.querySelector('#result');
+input.onchange = () => { run.disabled = !input.files.length; result.textContent = ''; };
+run.onclick = async () => {
+  input.disabled = true;
+  run.disabled = true;
+  result.textContent = 'Проверяю файл…';
+  try {
+    const file = input.files[0];
+    if (file.size > config.maxBytes) throw new Error('Нужен подготовленный fixture.json.');
+    const bytes = await file.arrayBuffer();
+    const digest = await crypto.subtle.digest('SHA-256',bytes);
+    const hash = Array.from(new Uint8Array(digest),n => n.toString(16).padStart(2,'0')).join('');
+    if (hash !== config.hash) throw new Error('Хеш файла отличается от тестового. Запрос не отправлен.');
+    const row = {id:config.id,hash,payload:new TextDecoder('utf-8',{fatal:true}).decode(bytes)};
+    result.textContent = 'Отправляю первый запрос…';
+    const first = await StudyTransport.send(config.endpoint,'synthetic',row);
+    if (!['ok','existing'].includes(first?.status)) {
+      throw new Error('Первый запрос: нет подтверждения записи. Проверьте настройки Apps Script, сеть и CORS.');
+    }
+    result.textContent = 'Первая квитанция: ' + first.status + '. Отправляю тот же пакет повторно…';
+    const second = await StudyTransport.send(config.endpoint,'synthetic',row);
+    if (second?.status !== 'existing' || first.receipt !== second.receipt) {
+      throw new Error('Первая квитанция: ' + first.status + '. Повтор: нет исходной квитанции existing.');
+    }
+    result.textContent = ['Проверка пройдена','Первая отправка: ' + first.status,'Повтор: existing',
+      'UUID: ' + first.session_id,'SHA-256: ' + first.payload_hash,'Серверная квитанция: ' + first.receipt].join('\n');
+  } catch (error) {
+    result.textContent = error.message;
+  } finally {
+    input.disabled = false;
+    run.disabled = false;
+  }
+};
+</script></body></html>
