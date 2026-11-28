@@ -3068,12 +3068,12 @@ const v9FactLayouts = {
   },
   discount:{
     label:'Куртка', offset:1,
-    rows:([first,second]) => second === undefined ? ['Одна скидка — '+first+'%.'] :
-      ['Сначала скидка — '+first+'%.','Затем ещё '+second+'% от уже сниженной цены.']
+    rows:([first,second]) => second === undefined ? ['Скидка '+first+'%.'] :
+      ['Сначала скидка −'+first+'%.','Потом ещё −'+second+'%.']
   },
   shares:{
     label:'Участник',
-    rows:([correct,total]) => ['Правильных ответов — '+correct+'.','Всего вопросов — '+total+'.']
+    rows:([correct,total]) => [correct+'/'+total+' правильных ответов.']
   },
   price:{
     label:'Упаковка',
