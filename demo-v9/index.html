@@ -107,7 +107,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .v9-demo-banner{margin-bottom:12px}
 .v9-demo-banner p{margin:2px 0 0}
 .v9-demo-banner details{margin-top:8px}
-.v9-evidence {color:#f7f2ff;line-height:1.55}
+.v9-evidence {display:grid;gap:9px;color:#f7f2ff;line-height:1.55}
+.v9-evidence > p {margin:0}
 .v9-initial .v9-evidence {margin-top:0}
 .v9-review-note {margin:18px 0 12px}
 .v9-final-prompt {margin:22px 0 10px;font-size:1.1rem;line-height:1.35}
@@ -3020,8 +3021,13 @@ const v9MemoryColors = {'Красный':'#b8314a','Синий':'#285cad','Зе�
 function initial() {
   const trial = trials[idx];
   phase = 'initial';
-  const evidence = trial.kind === 'fact' ? `<div class="poll v9-evidence">${trial.stimulus.evidence}</div>` : '';
+  const evidence = trial.kind === 'fact' ? factEvidence(trial.stimulus.evidence) : '';
   base(`<div class="card v9-initial">${evidence}<h2>${trial.q}</h2>${answers(trial,'pickFirst')}</div>`);
+}
+
+function factEvidence(evidence) {
+  const paragraphs = evidence.split(/(?:<br>)+/).map(text => `<p>${text}</p>`).join('\n');
+  return `<div class="poll v9-evidence">${paragraphs}</div>`;
 }
 
 function v9Svg(width,height,body,label) {
