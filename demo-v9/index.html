@@ -3319,11 +3319,16 @@ function drawV9Qr(ctx,url,right,top) {
   }
   // Versions 1–6 have no alignment patterns in the center.
   if (count <= 41) {
-    const badgeWidth = 9*size, badgeHeight = 7*size;
+    // The larger mark was tested on the 41-module code used for the demo URL.
+    const largeMark = count === 41;
+    const markWidth = (largeMark ? 16 : 8)*size;
+    const badgeWidth = markWidth+size;
+    const badgeHeight = (largeMark ? 13 : 7)*size;
     const badgeX = left+(width-badgeWidth)/2, badgeY = top+(width-badgeHeight)/2;
     ctx.fillStyle = lavender;
-    ctx.fillRect(badgeX,badgeY,badgeWidth,badgeHeight);
-    const markWidth = 8*size;
+    ctx.beginPath();
+    ctx.roundRect(badgeX,badgeY,badgeWidth,badgeHeight,largeMark ? badgeHeight/2 : 0);
+    ctx.fill();
     drawV9Mark(ctx,left+(width-markWidth)/2,top+(width-markWidth*70/108)/2,markWidth,background,6);
   }
   return {left,top,width};
