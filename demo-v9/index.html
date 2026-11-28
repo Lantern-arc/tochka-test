@@ -3141,9 +3141,10 @@ function pickConfidence(value) {
   commentSeen = [];
   const trial = trials[idx];
   const hasSocial = trial.condition !== 'C';
-  const information = hasSocial
-    ? '<p class="v9-review-note">Перед окончательным ответом — немного дополнительной информации</p>'+social(trial)
-    : '<p class="muted v9-review-note">Можно ещё раз обдумать свой ответ.</p>';
+  const note = !hasSocial
+    ? '<p class="muted v9-review-note">Можно ещё раз обдумать свой ответ.</p>'
+    : pollIntroduced ? '' : '<p class="v9-review-note">Перед окончательным ответом — немного дополнительной информации</p>';
+  const information = note + (hasSocial ? social(trial) : '');
   base(`<div class="card v9-advice"><h2>${trial.q}</h2>
     <div class="first-answer"><small>Твой первоначальный ответ</small><strong>${trial.opts[first]}</strong></div>
     ${information}<h3 class="v9-final-prompt">Итак, твой окончательный ответ?</h3>
