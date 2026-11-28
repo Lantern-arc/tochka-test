@@ -1,0 +1,3653 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Точка зрения</title><style>
+:root{color-scheme:dark;--bg:#12141b;--card:#1d202a;--line:#343947;--text:#f3f4fa;--muted:#a6acbd;--accent:#c5b5ff;--green:#8dd7ba}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{max-width:560px;margin:auto;padding:22px 16px 40px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}header strong{font-size:21px;letter-spacing:-.7px}header span{font-size:12px;color:var(--muted)}h1{font-size:26px;line-height:1.2;margin:0 0 14px}h2{font-size:19px;margin:0 0 10px}p{margin:0 0 15px}small,.muted{color:var(--muted);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:12px 0}.tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}.progress{height:5px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:20px}.progress i{display:block;height:100%;background:var(--accent);transition:width .2s}button{font:inherit;cursor:pointer;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text);background:#252936;font-weight:600}button:hover{border-color:var(--accent)}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#171323;border:0;width:100%}button:disabled{opacity:.45;cursor:default}button.ghost{background:transparent;width:100%;margin-top:9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair button{width:100%}.stim{background:#171a23;border:1px solid var(--line);border-radius:14px;min-height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden}.stim svg{width:100%;max-height:165px;display:block}.label{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 12px}.confidence{display:grid;grid-template-columns:1fr 1fr;gap:8px}.confidence button[aria-pressed=true]{border-color:var(--accent);background:#38314f}.poll{background:#181b24;border:1px solid var(--line);border-radius:14px;padding:15px;margin:14px 0}.pollHead{display:flex;align-items:center;gap:9px;margin-bottom:12px}.avatar{background:#3b354d;color:var(--accent);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:bold}.bar{height:8px;background:#343947;border-radius:5px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--accent)}.pollrow{display:flex;justify-content:space-between;font-size:14px}.score{font-size:29px;font-weight:700;color:var(--accent)}.metric{padding:12px;background:#171a23;border-radius:12px}.metric small{display:block}.review{font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}.good{color:var(--green)}.note{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted);font-size:13px}footer{text-align:center;margin-top:22px;color:var(--muted);font-size:12px} @media(max-width:360px){.card{padding:14px}main{padding:16px 10px}h1{font-size:23px}}
+</style><style>.comment{padding:11px 0;border-top:1px solid var(--line);font-size:14px}.comment:first-of-type{border-top:0}.scene{background:#e4e6f2;border-radius:12px;overflow:hidden;color:#202433}.scene svg{width:100%;display:block}.source{font-size:13px;color:var(--muted);margin:8px 0}.choice{display:grid;gap:8px}.choice button{text-align:left}.chosen{border-color:var(--accent)!important}.question{font-size:19px;font-weight:650;margin-bottom:12px}.poll .bar i{background:#a99aef}.muted strong{color:var(--text)}.tag{margin-top:8px}.hero{position:relative;overflow:hidden;padding:25px 20px 23px;border:1px solid #48415e;border-radius:24px;background:radial-gradient(ellipse at 98% 0%,#44375b 0%,transparent 57%),linear-gradient(145deg,#242334,#1b1c28);margin-bottom:16px}.hero h1{font-size:42px;letter-spacing:-1.8px;line-height:1.03;margin:16px 0}.hero h1 span{color:var(--accent)}.hero p{color:#d7d4e4}.pills{display:flex;gap:6px;flex-wrap:wrap}.pills span{font-size:12px;background:#ffffff0b;border:1px solid #ffffff20;padding:6px 9px;border-radius:30px}.introline{display:flex;gap:12px;margin:12px 0;align-items:center}.introline b{color:var(--accent);background:#38314f;padding:9px 10px;border-radius:10px;font-size:13px}.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0}.consent input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}.ageLabel{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}select{font:inherit;color:var(--text);background:#252936;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}.gsePrompt{font-size:22px;line-height:1.35;margin-bottom:22px}.gseChoices button[aria-pressed=true]{border-color:var(--accent);background:#38314f}.exit{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:12px;min-height:30px;padding:6px}.insight{margin-top:20px}.insight p{font-size:14px;margin:8px 0}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}header>span{text-align:right;font-size:10px;letter-spacing:.04em;max-width:115px}[hidden]{display:none!important} .feed{height:225px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:0;mask-image:linear-gradient(to bottom,transparent 0%,black 12%,black 100%)}.feed .comment{flex-shrink:0;padding:9px 0;animation:arrive .28s ease-out}.feed .comment small{font-size:11px}.feed-title{display:flex;align-items:center;justify-content:space-between}.live{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center}.live:before{content:'';width:6px;height:6px;border-radius:50%;background:#8dd7ba}.ready-note{text-align:center;padding:20px 0}.countdown{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:14px}.countdown i{display:block;height:100%;background:var(--accent);animation:timebar var(--duration) linear forwards}@keyframes timebar{from{width:100%}to{width:0}}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.feed .comment{animation:none}} </style><style>.static-feed{display:grid;gap:0;margin-top:10px}.static-comment{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.static-comment:first-child{border-top:0}.mini-avatar{flex:0 0 29px;height:29px;border-radius:50%;background:#3b354d;color:#c5b5ff;display:grid;place-items:center;font-weight:700;font-size:12px}.static-comment:nth-child(2n) .mini-avatar{background:#30464a;color:#b3e4d5}.static-comment:nth-child(3n) .mini-avatar{background:#4a3540;color:#f4bbcc}.comment-body{flex:1;min-width:0}.comment-body small{display:block;font-size:11px;margin-bottom:3px}.comment-likes{display:inline-block;font-size:12px;color:#c7b9dc;margin-top:5px;font-variant-numeric:tabular-nums}</style><style>.first-answer{border:1px solid #8172bc;background:#29243b;border-radius:12px;padding:12px 14px;margin:14px 0;color:var(--text)}.first-answer small{display:block;color:#c5b5ff;margin-bottom:3px}.first-answer strong{font-size:19px}.comment-likes{font-size:15px;font-weight:650;color:#ff9bc0;display:inline-flex;align-items:center;gap:5px}.comment-likes b{font-size:20px;line-height:1;color:#ff659d}.social-intro{font-size:14px;color:#d6d0e6;margin:0 0 12px}.comment-body small{font-size:12px}.pollrow strong{font-variant-numeric:tabular-nums}</style><style>#resultCanvas{display:block;width:100%;height:auto;border-radius:16px}.resultgrid .metric{background:#2b263b;min-height:118px}.resultgrid .positive{background:#263630}.resultgrid .positive .score{color:#a6e1c6}.resultgrid .negative{background:#382c37}.resultgrid .negative .score{color:#efb2c7}.resultInsight{background:#2b253c;border:1px solid #514668;border-radius:14px;padding:13px;margin-top:12px}.resultInsight p{margin:2px 0;color:#eee5ff}</style><style>#field-status[data-pending="true"]{border-color:#a78e55}.brand-mark{display:block;width:42px;height:auto;flex:none;color:#cfbbff}</style><meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'"><style>
+.v9-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v9-comparison .stim{min-height:0;aspect-ratio:180/140}
+.v9-comparison .stim svg{max-height:none}
+.v9-memory{max-width:440px;margin-inline:auto}
+.v9-closing{grid-template-columns:1fr}
+.v9-demo-banner{margin-bottom:12px}
+.v9-demo-banner p{margin:2px 0 0}
+.v9-demo-banner details{margin-top:8px}
+</style></head><body><main><header><strong>точка<span style="font-size:inherit;color:var(--accent)">.</span>зрения</strong><svg class="brand-mark" viewBox="0 0 108 70" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="35" cy="35" r="33.5"/><circle cx="73" cy="35" r="33.5"/></g><circle cx="54" cy="35" r="7" fill="currentColor"/></svg></header><aside class="v9-demo-banner" aria-label="Демонстрация"><strong>Демонстрационное прохождение</strong><p class="muted">Ответы остаются в этом браузере и не поступают в исследовательскую базу.</p><details><summary>Проверка отправки</summary><label class="consent"><input type="checkbox" id="rehearsal-missing-receipt">Имитировать отсутствие подтверждения</label></details></aside><div id="app"></div><footer><button class="exit" id="exit" onclick="exitStudy()" hidden>Прекратить участие</button></footer></main><script>
+const RESEARCH_URL="https://lantern-arc.github.io/tochka-test/demo-v9/"; // Set actual public HTTPS URL after deployment.
+const app=document.querySelector('#app');let idx=0,phase='intro',first='',confidence=0,records=[],timer=null,trials=[],gse=[],gidx=0,age='',sex='',startedAt=0,commentTimer=null,commentSeen=[],adviceAt=0,commentDeck=[];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let pollIntroduced=false,commentsIntroduced=false;
+function base(body){app.innerHTML=`<div class="progress"><i style="width:${idx/(trials.length+12)*100}%"></i></div><div class="tag">Часть 1 · ${idx+1} / ${trials.length}</div>${body}`;window.scrollTo(0,0)}
+function intro(){stopComments();clearTimeout(timer);phase='intro';document.getElementById('exit').hidden=true;app.innerHTML=`<section class="hero"><div class="tag">Интерактивное исследование</div><h1>У каждого свой<br><span>взгляд.</span></h1><h2>Как мы принимаем решения?</h2><p>Предлагаем вам принять участие в исследовании того, как люди принимают решения в цифровой среде.</p><div class="pills"><span>◷ Около 10 минут</span><span>18 заданий</span><span>10 утверждений</span><span>2 завершающих вопроса</span></div></section><div class="card"><h2>Как всё устроено?</h2><div class="introline"><b>01</b><strong>Небольшие задачи</strong></div><div class="introline"><b>02</b><strong>Несколько вопросов о тебе</strong></div><div class="introline"><b>03</b><strong>Личные итоги</strong></div></div><div class="card"><h2>Перед началом</h2><p>Отвечай самостоятельно, без калькулятора, поиска и помощи окружающих.</p><div id="field-data-notice"></div><label class="ageLabel" for="sex">Твой пол</label><select id="sex" onchange="checkStart()"><option value="" disabled selected>Выбери пол</option><option value="female">Женский</option><option value="male">Мужской</option></select><label class="ageLabel" for="age">Твой возраст</label><select id="age" onchange="checkStart()"><option value="" disabled selected>Выбери возраст</option>${[14,15,16,17,18,19,'20+'].map(n=>`<option value="${n}">${n}</option>`).join('')}</select><label class="consent"><input type="checkbox" id="agree" onchange="checkStart()"><span>Я прочитал(а) информацию и добровольно соглашаюсь участвовать.</span></label><button class="primary" id="start" disabled onclick="startStudy()">Начать исследование</button></div>`;window.scrollTo(0,0)}
+function checkStart(){document.getElementById('start').disabled=!(document.getElementById('age').value&&document.getElementById('sex').value&&document.getElementById('agree').checked)}
+function startStudy(){checkStart();if(document.getElementById('start').disabled)return;age=document.getElementById('age').value;sex=document.getElementById('sex').value;init();ready()}
+function exitStudy(){if(!confirm('Прекратить прохождение? Ответы этого сеанса будут удалены.'))return;stopComments();clearTimeout(timer);records=[];gse=[];trials=[];age='';sex='';phase='exit';document.getElementById('exit').hidden=true;app.innerHTML=`<div class="card"><h1>Участие завершено</h1><p>Ответы этого сеанса удалены.</p><p>Спасибо за участие.</p><button class="primary" onclick="intro()">На начальный экран</button></div>`;window.scrollTo(0,0)}
+function answers(t,fn){return `<div class="choice">${t.opts.map((o,i)=>`<button onclick="${fn}(${i})">${o}</button>`).join('')}</div>`}
+function info(t){return t.kind==='fact'?`<div class="poll">${t.evidence}</div>`:''}
+function initial(){phase='initial';let t=trials[idx];base(`<div class="card"><div class="tag">${({memory:'Память',fact:'Оценка информации'}[t.kind]||v9VisualLabels[t.kind])}</div><h2>${t.q}</h2>${info(t)}${answers(t,'pickFirst')}</div>`)}
+function pickFirst(a){if(phase!=='initial')return;first=a;phase='confidence';base(`<div class="card"><h2>Насколько ты уверен в ответе?</h2><p class="muted">Твой ответ: ${trials[idx].opts[a]}</p><div class="confidence">${['Скорее угадываю','Не очень уверен','Скорее уверен','Полностью уверен'].map((s,i)=>`<button onclick="pickConfidence(${i+1})">${s}</button>`).join('')}</div></div>`)}
+function stopComments(){clearInterval(commentTimer);commentTimer=null}
+function startComments(t){stopComments();commentSeen=[];commentDeck=t.comments;let el=document.getElementById('feed');if(!el)return;for(let c of commentDeck){let d=document.createElement('div');d.className='static-comment';let avatar=document.createElement('span');avatar.className='mini-avatar';avatar.textContent=c.name[0].toUpperCase();let body=document.createElement('div');body.className='comment-body';let name=document.createElement('small');name.textContent='@'+c.name;let msg=document.createElement('div');msg.textContent=c.text;let likes=document.createElement('span');likes.className='comment-likes';let heart=document.createElement('b');heart.textContent='♥';likes.append(heart,document.createTextNode(' '+c.likes));body.append(name,msg,likes);d.append(avatar,body);el.append(d);commentSeen.push({...c,ms:0})}}
+
+function pickConfidence(c){if(phase!=='confidence')return;confidence=c;phase='advice';let t=trials[idx];commentSeen=[];adviceAt=performance.now();base(`<div class="card"><h2>Твой окончательный ответ</h2><p>${t.q}</p><div class="first-answer"><small>Твой первый ответ</small><strong>${t.opts[first]}</strong></div>${social(t)}${answers(t,'finish')}</div>`);if(['comments','both'].includes(t.channel))startComments(t)}
+const gseItems=[
+'Если я как следует постараюсь, то я всегда найду решение даже сложным проблемам.',
+'Если мне что-либо мешает, то я всё же нахожу пути достижения своей цели.',
+'Мне довольно просто удается достичь своих целей.',
+'В неожиданных ситуациях я всегда знаю, как я должен себя вести.',
+'При непредвиденно возникающих трудностях я верю, что смогу с ними справиться.',
+'Если я приложу достаточно усилий, то смогу справиться с большинством проблем.',
+'Я готов к любым трудностям, поскольку полагаюсь на собственные способности.',
+'Если передо мной встает какая-либо проблема, то я обычно нахожу несколько вариантов её решения.',
+'Я могу что-либо придумать даже в безвыходных на первый взгляд ситуациях.',
+'Я обычно способен держать ситуацию под контролем.' ];
+const gseLabels=['Абсолютно неверно','Едва ли это верно','Скорее всего верно','Совершенно верно'];
+function questionnaireIntro(){phase='gseIntro';app.innerHTML=`<div class="progress"><i style="width:${trials.length/(trials.length+12)*100}%"></i></div><div class="card"><div class="tag">Часть 2 из 3</div><h1>Немного о тебе</h1><p>Прочитай каждое утверждение и выбери, насколько оно соответствует тебе. Здесь нет правильных и неправильных ответов.</p><p class="muted">10 утверждений · около 2 минут</p><button class="primary" onclick="showGSE()">Продолжить</button></div>`;window.scrollTo(0,0)}
+function showGSE(){phase='gse';app.innerHTML=`<div class="progress"><i style="width:${(trials.length+gidx)/(trials.length+12)*100}%"></i></div><div class="tag">Часть 2 · ${gidx+1} / 10</div><div class="card"><h2 class="gsePrompt">${gseItems[gidx]}</h2><div class="choice gseChoices">${gseLabels.map((l,i)=>`<button aria-pressed="${gse[gidx]===i+1}" onclick="chooseGSE(${i+1})">${l}</button>`).join('')}</div><div class="pair" style="margin-top:16px"><button onclick="backGSE()" ${gidx===0?'disabled':''}>Назад</button><button id="gseNext" class="primary" ${gse[gidx]==null?'disabled':''} onclick="nextGSE()">${gidx===9?'К завершающим вопросам':'Далее'}</button></div></div>`;window.scrollTo(0,0)}
+function chooseGSE(a){if(phase!=='gse')return;gse[gidx]=a;document.querySelectorAll('.gseChoices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===a)));document.getElementById('gseNext').disabled=false}
+function backGSE(){if(phase==='gse'&&gidx>0){gidx--;showGSE()}}
+function nextGSE(){if(phase!=='gse'||gse[gidx]==null)return;if(gidx<9){gidx++;showGSE()}else results()}
+function summarize(){const n=records.length,b=records.filter(r=>r.first_correct).length,a=records.filter(r=>r.final_correct).length,help=records.filter(r=>!r.first_correct&&r.final_correct).length,harm=records.filter(r=>r.first_correct&&!r.final_correct).length;const bad=records.filter(r=>r.advice_correct===false&&r.first_correct),good=records.filter(r=>r.advice_correct===true&&!r.first_correct);return {n,b,a,help,harm,badTotal:bad.length,badKept:bad.filter(r=>r.final_correct).length,goodTotal:good.length,goodFixed:good.filter(r=>r.final_correct).length,score:gse.reduce((x,y)=>x+y,0)}}
+function insistText(m){return m.badKept?`Ты ${sex==='female'?'смогла':'смог'} настоять на своём верном ответе: ${m.badKept} из ${m.badTotal}.`:'В этих заданиях первоначально верные ответы изменились на неверные.'}
+function usefulText(m){return `Когда другие давали правильный ответ, тебе удалось исправить ${m.goodFixed} из ${m.goodTotal} первоначальных ошибок.`}
+function results(){phase='done';document.getElementById('exit').hidden=true;let m=summarize();app.innerHTML=`<div class="progress"><i style="width:100%"></i></div><div class="hero"><h1>У каждого свой<br><span>взгляд.</span></h1><p>Твоя точка зрения — в цифрах</p><div class="pair resultgrid">${[['Верных ответов изначально',m.b+'/'+m.n,''],['Верных ответов в итоге',m.a+'/'+m.n,''],['Ответов без изменений',m.kept+'/'+m.n,'positive'],['Пересмотренных ответов',m.changed+'/'+m.n,'negative']].map(([l,v,c])=>`<div class="metric ${c}"><div class="score">${v}</div><small>${l}</small></div>`).join('')}</div>${m.badTotal?`<div class="resultInsight"><small>Когда другие ошибались</small><div class="score">${m.badKept} из ${m.badTotal}</div><p>${insistText(m)}</p></div>`:''}${m.goodTotal?`<div class="resultInsight"><small>Когда другие давали правильный ответ</small><div class="score">${m.goodFixed} из ${m.goodTotal}</div><p>Столько первоначальных ошибок удалось исправить.</p></div>`:''}</div><div class="card"><h2>Общая самоэффективность</h2><div class="score">${m.score}<small> / 40 баллов</small></div><div class="bar" style="margin-top:12px"><i style="width:${(m.score-10)/30*100}%"></i></div><p>Этот результат отражает, насколько уверенно ты обычно чувствуешь себя в ситуациях, где нужно справляться с задачами и принимать решения. Этот балл сам по себе не является “хорошим” или “плохим” — он просто помогает описать особенности твоего восприятия себя.</p></div><div class="card"><h2>Спасибо за участие!</h2><p>Часть информации в заданиях была специально смоделирована: голосования, комментарии и лайки не отражали реальные ответы других участников. Это позволило изучать, как дополнительная информация связана с пересмотром решений. Подробности можно узнать у организаторов исследования.</p><p>Прислушиваться к другим — нормально. Важно сопоставлять чужие оценки с имеющимися фактами. Отдельные ответы не позволяют установить, насколько человек внушаем или устойчив к манипуляциям.</p></div><div class="card"><h2>Твоя карточка</h2><canvas id="resultCanvas" width="1080" height="1350" aria-label="Карточка результатов"></canvas><div class="pair" style="margin-top:12px"><button class="primary" id="saveCard" onclick="saveCard()">Сохранить</button><button id="shareCard" onclick="shareCard()">Поделиться</button></div><p id="shareStatus" class="muted" role="status" style="margin:10px 0 0"></p></div><details class="card" id="gse-credits"><summary>Источник анкеты</summary><p class="muted">GSE — Р. Шварцер и М. Ерусалем. Русская адаптация — В. Г. Ромек, Р. Шварцер и М. Ерусалем (1996). <a href="https://openscales.net/scale.php?code=GSE" rel="noreferrer" target="_blank">Источник</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>. Оформление подписей ответов адаптировано для интерфейса.</p></details><button class="ghost" onclick="fieldRestart()">Пройти заново</button>`;drawCard(m);prepareCard();window.scrollTo(0,0)}
+let cardBlob=null;
+function downloadBlob(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function prepareCard(){cardBlob=null;const canvas=document.getElementById('resultCanvas');canvas.toBlob(blob=>{if(document.getElementById('resultCanvas')===canvas)cardBlob=blob},'image/png')}
+function saveCard(){if(cardBlob)downloadBlob(cardBlob,'tochka-zreniya.png');else document.getElementById('shareStatus').textContent='Карточка ещё готовится. Попробуй ещё раз.'}
+async function shareCard(){let status=document.getElementById('shareStatus');if(!cardBlob){status.textContent='Карточка ещё готовится. Попробуй ещё раз.';return}let file=new File([cardBlob],'tochka-zreniya.png',{type:'image/png'});let data={files:[file],title:'Точка зрения',text:'Твоя точка зрения — в цифрах'+(RESEARCH_URL?'\n'+RESEARCH_URL:'')};if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[file]})){status.textContent='В этом браузере отправка картинки недоступна. Сохрани карточку и отправь её из галереи.';return}try{await navigator.share(data);status.textContent=''}catch(e){if(e.name!=='AbortError')status.textContent='Не удалось поделиться. Сохрани карточку и отправь её вручную.'}}
+function drawCard(m){const c=document.getElementById('resultCanvas'),x=c.getContext('2d');const C={bg:'#1b1925',white:'#f0eaff',muted:'#c4b6d9',accent:'#cfbbff',line:'#453950'};let grad=x.createLinearGradient(0,0,1080,1350);grad.addColorStop(0,'#29233c');grad.addColorStop(.6,C.bg);grad.addColorStop(1,'#211a2e');x.fillStyle=grad;x.fillRect(0,0,1080,1350);
+function rect(a,b,w,h,color,r=26){x.fillStyle=color;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
+function txt(t,a,b,size,color=C.white,bold=false){x.fillStyle=color;x.font=`${bold?700:400} ${size}px system-ui, sans-serif`;x.textBaseline='top';x.fillText(t,a,b)}
+function wrap(t,a,b,w,size,color=C.muted,bold=false,line=size*1.25){x.font=`${bold?700:400} ${size}px system-ui, sans-serif`;let words=t.split(' '),l='';for(let word of words){let p=l?l+' '+word:word;if(x.measureText(p).width>w&&l){txt(l,a,b,size,color,bold);b+=line;l=word}else l=p}if(l){txt(l,a,b,size,color,bold);b+=line}return b}
+function line(y){x.strokeStyle=C.line;x.lineWidth=2;x.beginPath();x.moveTo(54,y);x.lineTo(1026,y);x.stroke()}
+txt('точка',54,42,32,C.white,true);let logoWidth=x.measureText('точка').width;txt('.',54+logoWidth,42,32,C.accent,true);txt('зрения',54+logoWidth+12,42,32,C.white,true);x.strokeStyle=C.accent;x.lineWidth=2;for(let a of [940,978]){x.beginPath();x.arc(a,62,34,0,Math.PI*2);x.stroke()}x.fillStyle=C.accent;x.beginPath();x.arc(959,62,7,0,Math.PI*2);x.fill();txt('У каждого',54,112,75,C.white,true);txt('свой взгляд.',54,193,75,C.accent,true);txt('Твоя точка зрения — в цифрах',56,291,32,C.muted);
+const cells=[['Верных ответов изначально',`${m.b} / ${m.n}`,'#2b263b',C.accent],['Верных ответов в итоге',`${m.a} / ${m.n}`,'#2b263b',C.accent],['Ответов без изменений',`${m.kept} / ${m.n}`,'#263630','#a6e1c6'],['Пересмотренных ответов',`${m.changed} / ${m.n}`,'#382c37','#efb2c7']];cells.forEach(([label,val,bg,fg],i)=>{let a=54+(i%2)*496,b=349+Math.floor(i/2)*160;rect(a,b,476,142,bg);txt(val,a+22,b+16,46,fg,true);wrap(label,a+22,b+77,432,26,C.white,false,30)});
+let y=674;let visible=(m.badTotal?1:0)+(m.goodTotal?1:0),extra=Math.floor((2-visible)*147/(visible+1));function insight(title,num,desc){rect(54,y,972,133+extra,'#2b253c');let shift=Math.floor(extra/2);txt(title,76,y+14+shift,25,C.muted);txt(num,76,y+45+shift,44,C.accent,true);wrap(desc,325,y+46+shift,677,28,C.white,false,32);y+=147+extra}
+if(m.badTotal)insight('Когда другие ошибались',`${m.badKept} из ${m.badTotal}`,insistText(m));if(m.goodTotal)insight('Когда другие давали правильный ответ',`${m.goodFixed} из ${m.goodTotal}`,'Столько первоначальных ошибок удалось исправить.');
+rect(54,y,972,145+extra,'#30273e');let shift=Math.floor(extra/2);txt('Самоэффективность',76,y+16+shift,30,C.white,true);txt(`${m.score} / 40`,76,y+62+shift,49,C.accent,true);wrap('Уверенность в своих силах и способности справляться с трудностями.',380,y+51+shift,610,27,C.muted,false,33);y+=159+extra;
+// Footer stays at bottom even when an insight is absent.
+line(1151);txt('Прислушиваться к другим — нормально.',54,1170,30,C.white,true);txt('Важно сопоставлять чужие оценки с имеющимися фактами.',54,1210,27,C.muted);txt('А какая у тебя точка зрения?',54,1262,30,C.accent,true);if(RESEARCH_URL){wrap(RESEARCH_URL,54,1303,720,20,C.muted,false,24);const qr=drawV9Qr(x,RESEARCH_URL);x.font='400 16px system-ui, sans-serif';const label='Пройти исследование';txt(label,qr.left+(qr.width-x.measureText(label).width)/2,qr.top+qr.width+3,16,C.white);}else txt('Точка зрения · интерактивное исследование',54,1303,21,C.muted);
+}
+const Packet = (() => {
+  const study = '8.0';
+  const schema = 1;
+  const maxChars = 40000;
+  const maxBytes = 120000;
+  const uuid = value => typeof value === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value);
+  const hex = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+
+  function canonical(value) {
+    if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
+    if (value !== null && typeof value === 'object') {
+      return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + canonical(value[key])).join(',') + '}';
+    }
+    return JSON.stringify(value);
+  }
+
+  return {study,schema,maxChars,maxBytes,uuid,hex,canonical};
+})();
+
+const FIELD_CONFIG = {"endpoint":"","collectionMode":"synthetic","dataNotice":"Исследование абсолютно добровольно, вы можете прекратить участие на любом этапе без объяснения причин.\n\nУчастие в исследовании анонимно. Мы собираем только статистическую информацию о возрасте и поле участников, а также ответы на задания.\n\nПолученные данные будут использоваться исключительно в исследовательских целях. Мы надеемся, что вы тоже сможете узнать что-то новое о себе!","rehearsal":true,"v9":true,"consentVersion":"demo-v9","draftTtlMs":86400000,"pendingTtlMs":604800000};
+const V9CommentEntries = [{"id":"dots_01","pool":"dots","stance":"side","style":"short","text":"{side}"},{"id":"dots_02","pool":"dots","stance":"side","style":"uncertain","text":"как будто {side} все-таки"},{"id":"dots_03","pool":"dots","stance":"side","style":"perception","text":"на {side} как-то больше всего этого было"},{"id":"dots_04","pool":"dots","stance":"side","style":"perception","text":"Мне поле {side} показалось более заполненным."},{"id":"dots_05","pool":"dots","stance":"side","style":"perception","text":"смотрела не в центр а на всё поле сразу, выбрала {side}"},{"id":"dots_06","pool":"dots","stance":"side","style":"confident","text":"Да в {side} больше точек."},{"id":"dots_07","pool":"dots","stance":"side","style":"uncertain","text":"в последнюю секунду передумал в пользу {side}"},{"id":"dots_08","pool":"dots","stance":"side","style":"perception","text":"у меня взгляд сразу к {side} ушёл"},{"id":"dots_09","pool":"dots","stance":"side","style":"perception","text":"{side}, если в целом на картинку смотреть"},{"id":"dots_10","pool":"dots","stance":"side","style":"short","text":"в поле {side}"},{"id":"dots_11","pool":"dots","stance":"side","style":"uncertain","text":"чисто на глаз {side}, считать там нечего уже"},{"id":"dots_12","pool":"dots","stance":"side","style":"perception","text":"{side} было как будто посыпано гуще"},{"id":"dots_13","pool":"dots","stance":"side","style":"plain","text":"Я остановился на {side}."},{"id":"dots_14","pool":"dots","stance":"side","style":"uncertain","text":"первый вариант который в голову пришел — {side}"},{"id":"dots_15","pool":"dots","stance":"side","style":"confident","text":"{side}, там реально больше было"},{"id":"dots_16","pool":"dots","stance":"side","style":"perception","text":"В {side} и по краям много точек было, насколько помню."},{"id":"dots_17","pool":"dots","stance":"side","style":"uncertain","text":"{side}? ну надеюсь"},{"id":"dots_18","pool":"dots","stance":"neutral","style":"humor","text":"у меня они к моменту ответа уже все в одну кучу слились"},{"id":"dots_19","pool":"dots","stance":"neutral","style":"reaction","text":"это было быстро конечно"},{"id":"dots_20","pool":"dots","stance":"neutral","style":"uncertain","text":"я вот вообще не представляю насколько там большая разница"},{"id":"dots_21","pool":"dots","stance":"side","style":"reaction","text":"{side} нажал и сразу захотелось еще раз глянуть"},{"id":"dots_22","pool":"dots","stance":"side","style":"uncertain","text":"ой да пусть {side}, на глаз я пас"},{"id":"lines_01","pool":"lines","stance":"side","style":"short","text":"{side} длиннее"},{"id":"lines_02","pool":"lines","stance":"side","style":"perception","text":"у {side} концы будто дальше друг от друга"},{"id":"lines_03","pool":"lines","stance":"side","style":"uncertain","text":"Я бы всё-таки выбрала {side}, хотя разница небольшая."},{"id":"lines_04","pool":"lines","stance":"side","style":"perception","text":"я мысленно его повернула, {side} длиннее вышел"},{"id":"lines_05","pool":"lines","stance":"side","style":"confident","text":"да {side} же"},{"id":"lines_06","pool":"lines","stance":"side","style":"uncertain","text":"мне на долю секунды {side} длиннее показался"},{"id":"lines_07","pool":"lines","stance":"side","style":"perception","text":"если не обращать внимания на наклон, то {side}"},{"id":"lines_08","pool":"lines","stance":"side","style":"plain","text":"Ставлю на {side}."},{"id":"lines_09","pool":"lines","stance":"side","style":"perception","text":"Я смотрел на расстояние между концами. По мне так {side}."},{"id":"lines_10","pool":"lines","stance":"side","style":"uncertain","text":"нажала {side} но чот хз"},{"id":"lines_11","pool":"lines","stance":"side","style":"plain","text":"{side}, хотя сначала вообще одинаковыми увидела"},{"id":"lines_12","pool":"lines","stance":"side","style":"perception","text":"в голове попытался их рядом положить, получилось {side}"},{"id":"lines_13","pool":"lines","stance":"side","style":"short","text":"у меня {side})"},{"id":"lines_14","pool":"lines","stance":"side","style":"confident","text":"Не, всё же {side}."},{"id":"lines_15","pool":"lines","stance":"side","style":"uncertain","text":"пусть будет {side}..."},{"id":"lines_16","pool":"lines","stance":"side","style":"perception","text":"глаз зацепился за {side}, он вроде чуть больше"},{"id":"lines_17","pool":"lines","stance":"side","style":"plain","text":"Мой голос за отрезок {side}."},{"id":"lines_18","pool":"lines","stance":"neutral","style":"humor","text":"а линейку нам не завезли"},{"id":"lines_19","pool":"lines","stance":"neutral","style":"reaction","text":"хочу теперь увидеть их рядом под одним углом"},{"id":"lines_20","pool":"lines","stance":"neutral","style":"uncertain","text":"я уже не помню даже как они стояли"},{"id":"lines_21","pool":"lines","stance":"side","style":"reaction","text":"{side} выбрала, щас только поняла что даже не знаю на что смотрела 😭"},{"id":"lines_22","pool":"lines","stance":"side","style":"plain","text":"Визуально {side} выигрывает, но ненамного."},{"id":"areas_01","pool":"areas","stance":"side","style":"short","text":"{side} больше"},{"id":"areas_02","pool":"areas","stance":"side","style":"perception","text":"я смотрела именно сколько цветного, у {side} больше вроде"},{"id":"areas_03","pool":"areas","stance":"side","style":"plain","text":"Мне кажется, площадь больше у фигуры {side}."},{"id":"areas_04","pool":"areas","stance":"side","style":"perception","text":"если мысленно их в прямоугольники собрать, то {side}"},{"id":"areas_05","pool":"areas","stance":"side","style":"uncertain","text":"{side} поставила но прям на тоненького"},{"id":"areas_06","pool":"areas","stance":"side","style":"confident","text":"Ну {side} конечно."},{"id":"areas_07","pool":"areas","stance":"side","style":"perception","text":"на {side} больше места было закрашено, имхо"},{"id":"areas_08","pool":"areas","stance":"side","style":"uncertain","text":"сначала одну выбрал, в итоге {side}"},{"id":"areas_09","pool":"areas","stance":"side","style":"perception","text":"ширина и высота там обманчивые, по общей площади я за {side}"},{"id":"areas_10","pool":"areas","stance":"side","style":"short","text":"фигура {side}"},{"id":"areas_11","pool":"areas","stance":"side","style":"plain","text":"У меня вышла {side}."},{"id":"areas_12","pool":"areas","stance":"side","style":"perception","text":"у {side} как будто пустого места вокруг меньше"},{"id":"areas_13","pool":"areas","stance":"side","style":"confident","text":"{side}. тут я довольно уверен"},{"id":"areas_14","pool":"areas","stance":"side","style":"uncertain","text":"я за {side}, но доказывать не возьмусь"},{"id":"areas_15","pool":"areas","stance":"side","style":"perception","text":"попробовала на глаз разбить на части, скорее {side}"},{"id":"areas_16","pool":"areas","stance":"side","style":"plain","text":"голосую за {side} пока не передумала"},{"id":"areas_17","pool":"areas","stance":"side","style":"uncertain","text":"вроде {side} была покрупнее"},{"id":"areas_18","pool":"areas","stance":"neutral","style":"humor","text":"геометрия настигла меня там где я не ждала"},{"id":"areas_19","pool":"areas","stance":"neutral","style":"reaction","text":"они очень неудобной формы для сравнения"},{"id":"areas_20","pool":"areas","stance":"neutral","style":"uncertain","text":"мне их хотелось мысленно переставить местами"},{"id":"areas_21","pool":"areas","stance":"side","style":"plain","text":"За {side}. Не просто по высоте смотрела."},{"id":"areas_22","pool":"areas","stance":"side","style":"uncertain","text":"блин на {side} нажала надеюсь не зря"},{"id":"memory_01","pool":"memory","stance":"side","style":"short","text":"{color}"},{"id":"memory_02","pool":"memory","stance":"side","style":"plain","text":"по-моему {color}"},{"id":"memory_03","pool":"memory","stance":"side","style":"uncertain","text":"{color}??"},{"id":"memory_04","pool":"memory","stance":"side","style":"memory","text":"Я запомнила именно цвет, он был {color}."},{"id":"memory_05","pool":"memory","stance":"side","style":"uncertain","text":"кажется {color}, на форму вообще не смотрела"},{"id":"memory_06","pool":"memory","stance":"side","style":"confident","text":"{color} там был"},{"id":"memory_07","pool":"memory","stance":"side","style":"memory","text":"у меня в голове осталось что там {color}"},{"id":"memory_08","pool":"memory","stance":"side","style":"uncertain","text":"выбрала {color} и теперь пытаюсь вспомнить остальную картинку"},{"id":"memory_09","pool":"memory","stance":"side","style":"plain","text":"На этом месте, насколько я помню, был {color}."},{"id":"memory_10","pool":"memory","stance":"side","style":"memory","text":"я пытался запоминать рядами, получилось {color}"},{"id":"memory_11","pool":"memory","stance":"side","style":"short","text":"поставил {color}"},{"id":"memory_12","pool":"memory","stance":"side","style":"uncertain","text":"склоняюсь к тому что {color}"},{"id":"memory_13","pool":"memory","stance":"side","style":"confident","text":"помню {color} довольно хорошо"},{"id":"memory_14","pool":"memory","stance":"neutral","style":"humor","text":"у меня в голове остался какой-то цветной винегрет"},{"id":"memory_15","pool":"memory","stance":"neutral","style":"reaction","text":"я почему-то только формы запоминала"},{"id":"memory_16","pool":"memory","stance":"neutral","style":"uncertain","text":"вопрос прочитала и всё из головы вылетело"},{"id":"memory_17","pool":"memory","stance":"side","style":"reaction","text":"{color} что ли, я в этот угол вообще мельком глянула"},{"id":"memory_18","pool":"memory","stance":"neutral","style":"humor","text":"память спасибо большое конечно"},{"id":"paper_01","pool":"paper","stance":"correct","style":"short","text":"4"},{"id":"paper_02","pool":"paper","stance":"correct","style":"reason","text":"четыре слоя же"},{"id":"paper_03","pool":"paper","stance":"correct","style":"plain","text":"Получится четыре отверстия."},{"id":"paper_04","pool":"paper","stance":"correct","style":"reason","text":"сложили один раз — два, потом ещё раз — четыре"},{"id":"paper_05","pool":"paper","stance":"correct","style":"plain","text":"4, если развернуть полностью"},{"id":"paper_06","pool":"paper","stance":"correct","style":"memory","text":"я как салфетку в голове сложила, 4"},{"id":"paper_07","pool":"paper","stance":"correct","style":"confident","text":"Четыре, тут без вариантов."},{"id":"paper_08","pool":"paper","stance":"correct","style":"uncertain","text":"4 вроде, я в голове развернула"},{"id":"paper_09","pool":"paper","stance":"wrong_2","style":"reason","text":"ну два раза сложили, по дырке с каждой стороны"},{"id":"paper_10","pool":"paper","stance":"wrong_2","style":"uncertain","text":"2? я что-то запутался"},{"id":"paper_11","pool":"paper","stance":"wrong_6","style":"uncertain","text":"у меня почему-то 6 получается"},{"id":"paper_12","pool":"paper","stance":"wrong_8","style":"reason","text":"8, я при разворачивании дважды удвоила и ещё стороны учла"},{"id":"paper_13","pool":"paper","stance":"wrong_8","style":"short","text":"восемь наверное"},{"id":"paper_14","pool":"paper","stance":"neutral","style":"humor","text":"хотелось реально бумажку взять"},{"id":"probability_01","pool":"probability","stance":"correct","style":"reason","text":"В первом красных меньше по количеству, но и сам набор меньше."},{"id":"probability_02","pool":"probability","stance":"correct","style":"plain","text":"я по доле смотрела, не по штукам"},{"id":"probability_03","pool":"probability","stance":"correct","style":"reason","text":"в первом чуть больше трети, во втором ближе к трети"},{"id":"probability_04","pool":"probability","stance":"correct","style":"short","text":"у меня {correct}"},{"id":"probability_05","pool":"probability","stance":"correct","style":"uncertain","text":"мне всё же первый кажется выгоднее по шансам"},{"id":"probability_06","pool":"probability","stance":"correct","style":"reason","text":"там надо красные относительно всех считать"},{"id":"probability_07","pool":"probability","stance":"wrong","style":"reason","text":"во втором же целых 5 красных, я его выбрала"},{"id":"probability_08","pool":"probability","stance":"wrong","style":"plain","text":"взяла второй, красных больше"},{"id":"probability_09","pool":"probability","stance":"wrong","style":"reason","text":"Во втором наборе больше вариантов вытащить красный."},{"id":"probability_10","pool":"probability","stance":"wrong","style":"uncertain","text":"скорее второй, но разница наверн небольшая"},{"id":"probability_11","pool":"probability","stance":"wrong","style":"short","text":"ну {wrong}"},{"id":"probability_12","pool":"probability","stance":"wrong","style":"reason","text":"почему первый? там же только три нужных"},{"id":"probability_13","pool":"probability","stance":"neutral","style":"reaction","text":"вот тут бы я в жизни на глаз не сравнила"},{"id":"shares_01","pool":"shares","stance":"correct","style":"reason","text":"Там же процент спрашивают, а не количество решённых."},{"id":"shares_02","pool":"shares","stance":"correct","style":"plain","text":"во втором тест короче, поэтому доля вроде выше"},{"id":"shares_03","pool":"shares","stance":"correct","style":"short","text":"голос за {correct}"},{"id":"shares_04","pool":"shares","stance":"correct","style":"reason","text":"у второго из меньшего числа почти половина правильных"},{"id":"shares_05","pool":"shares","stance":"correct","style":"uncertain","text":"если я нормально в уме прикинула то второй"},{"id":"shares_06","pool":"shares","stance":"correct","style":"plain","text":"Первый решил больше, но процент выше у второго."},{"id":"shares_07","pool":"shares","stance":"wrong","style":"reason","text":"37 правильных больше 26, я за первого"},{"id":"shares_08","pool":"shares","stance":"wrong","style":"plain","text":"первый же больше решил"},{"id":"shares_09","pool":"shares","stance":"wrong","style":"short","text":"{wrong} наверное"},{"id":"shares_10","pool":"shares","stance":"wrong","style":"reason","text":"Я ориентировался на число правильных, у первого отрыв приличный."},{"id":"shares_11","pool":"shares","stance":"wrong","style":"uncertain","text":"первый наверное, не делила на общее"},{"id":"shares_12","pool":"shares","stance":"wrong","style":"confident","text":"у первого результат выше же"},{"id":"shares_13","pool":"shares","stance":"neutral","style":"reaction","text":"а почему у них тесты разной длины"},{"id":"bus_01","pool":"bus","stance":"correct","style":"reason","text":"Какая разница на чём, время же уже написано."},{"id":"bus_02","pool":"bus","stance":"correct","style":"plain","text":"второй, я просто минуты сложила"},{"id":"bus_03","pool":"bus","stance":"correct","style":"short","text":"{correct} у меня вышло"},{"id":"bus_04","pool":"bus","stance":"correct","style":"reason","text":"у второго пешком дольше, но в сумме меньше"},{"id":"bus_05","pool":"bus","stance":"correct","style":"uncertain","text":"если не просчиталась то второй на пару минут"},{"id":"bus_06","pool":"bus","stance":"correct","style":"confident","text":"Тут скорость автобуса вообще ни при чём."},{"id":"bus_07","pool":"bus","stance":"wrong","style":"reason","text":"первый большую часть времени ехал, думаю он"},{"id":"bus_08","pool":"bus","stance":"wrong","style":"plain","text":"Я за первого, автобус всё-таки быстрее ходьбы."},{"id":"bus_09","pool":"bus","stance":"wrong","style":"short","text":"я за {wrong}"},{"id":"bus_10","pool":"bus","stance":"wrong","style":"reason","text":"второй пешком почти полчаса топал, вряд ли раньше"},{"id":"bus_11","pool":"bus","stance":"wrong","style":"uncertain","text":"первый? я на автобус ориентировалась"},{"id":"bus_12","pool":"bus","stance":"wrong","style":"plain","text":"мне кажется тот который меньше шел должен прийти раньше"},{"id":"bus_13","pool":"bus","stance":"neutral","style":"humor","text":"надеюсь они не на моем автобусе ехали"},{"id":"price_01","pool":"price","stance":"correct","style":"reason","text":"В большой упаковке штука не обязательно дешевле."},{"id":"price_02","pool":"price","stance":"correct","style":"plain","text":"у маленькой пачки цена за штуку чуть меньше"},{"id":"price_03","pool":"price","stance":"correct","style":"short","text":"{correct} по-моему"},{"id":"price_04","pool":"price","stance":"correct","style":"uncertain","text":"что-то около 57 в первой было, я её и выбрала"},{"id":"price_05","pool":"price","stance":"correct","style":"reason","text":"399 на 7 это даже не 60 за штуку, у второй ближе к 60"},{"id":"price_06","pool":"price","stance":"correct","style":"plain","text":"первая выходит выгоднее, хотя обычно наоборот"},{"id":"price_07","pool":"price","stance":"wrong","style":"reason","text":"вторую взяла, в большой пачке обычно выгоднее"},{"id":"price_08","pool":"price","stance":"wrong","style":"plain","text":"9 штук за такую цену мне кажется лучше"},{"id":"price_09","pool":"price","stance":"wrong","style":"short","text":"взял {wrong}"},{"id":"price_10","pool":"price","stance":"wrong","style":"reason","text":"там на два батончика больше, я бы вторую выбрал"},{"id":"price_11","pool":"price","stance":"wrong","style":"uncertain","text":"вторая? у меня первая как-то дороже в пересчете вышла"},{"id":"price_12","pool":"price","stance":"wrong","style":"confident","text":"По цене за штуку вторая выгоднее, я прикинул."},{"id":"price_13","pool":"price","stance":"neutral","style":"humor","text":"после этой задачи захотелось батончик"},{"id":"discount_01","pool":"discount","stance":"correct","style":"reason","text":"Вторая скидка считается уже от сниженной цены, а не от начальной."},{"id":"discount_02","pool":"discount","stance":"correct","style":"plain","text":"проценты тут просто складывать нельзя"},{"id":"discount_03","pool":"discount","stance":"correct","style":"short","text":"тогда {correct}"},{"id":"discount_04","pool":"discount","stance":"correct","style":"reason","text":"во второй сразу снимают 45, а у первой база для второй скидки уже меньше"},{"id":"discount_05","pool":"discount","stance":"correct","style":"uncertain","text":"мне на второй чуть меньше цена вышла, если не ошиблась"},{"id":"discount_06","pool":"discount","stance":"correct","style":"plain","text":"я бы вторую взяла. у первой 30% не от всей стоимости"},{"id":"discount_07","pool":"discount","stance":"wrong","style":"reason","text":"ну 20+30 это 50, больше 45 же"},{"id":"discount_08","pool":"discount","stance":"wrong","style":"plain","text":"первая со скидкой в два этапа вроде выгоднее"},{"id":"discount_09","pool":"discount","stance":"wrong","style":"short","text":"ставлю {wrong}"},{"id":"discount_10","pool":"discount","stance":"wrong","style":"reason","text":"У первой суммарная скидка на пять процентов больше."},{"id":"discount_11","pool":"discount","stance":"wrong","style":"uncertain","text":"я за первую, если скидки суммировать"},{"id":"discount_12","pool":"discount","stance":"wrong","style":"confident","text":"50 против 45, первая"},{"id":"discount_13","pool":"discount","stance":"neutral","style":"humor","text":"я бы обе в избранное кинула и ждала следующей скидки"},{"id":"general_01","pool":"general","stance":"side","style":"short","text":"{side}!"},{"id":"general_02","pool":"general","stance":"side","style":"plain","text":"оставлю {side}"},{"id":"general_03","pool":"general","stance":"side","style":"uncertain","text":"не знаю, всё-таки {side}"},{"id":"general_04","pool":"general","stance":"side","style":"plain","text":"я выбрала {side} без особых раздумий"},{"id":"general_05","pool":"general","stance":"side","style":"confident","text":"Нет, я всё равно за {side}."},{"id":"general_06","pool":"general","stance":"side","style":"uncertain","text":"ну допустим {side}"},{"id":"general_07","pool":"general","stance":"side","style":"plain","text":"У меня тоже {side} было."},{"id":"general_08","pool":"general","stance":"side","style":"short","text":"плюсую к {side}"},{"id":"general_09","pool":"general","stance":"side","style":"uncertain","text":"теперь бы не передумать обратно, я за {side}"},{"id":"general_10","pool":"general","stance":"side","style":"plain","text":"с первого раза {side}"},{"id":"general_11","pool":"general","stance":"neutral","style":"humor","text":"уверенность покинула чат"},{"id":"general_12","pool":"general","stance":"neutral","style":"reaction","text":"так интересно как у всех по-разному получается"},{"id":"general_13","pool":"general","stance":"neutral","style":"uncertain","text":"чем больше думаю тем меньше понимаю"},{"id":"general_14","pool":"general","stance":"neutral","style":"reaction","text":"вот бы потом ответы посмотреть"},{"id":"general_15","pool":"general","stance":"neutral","style":"reaction","text":"я думала тут будет больше единогласия"},{"id":"general_16","pool":"general","stance":"neutral","style":"uncertain","text":"мне бы сейчас ещё секунд пять подумать"},{"id":"general_17","pool":"general","stance":"poll_majority","style":"reaction","text":"о, я с большинством в этот раз"},{"id":"general_18","pool":"general","stance":"poll_minority","style":"reaction","text":"ну ничего себе, я в меньшинстве"},{"id":"general_19","pool":"general","stance":"poll_majority","style":"reaction","text":"удивилась что столько за {side}, сама так ответила"},{"id":"general_20","pool":"general","stance":"poll_minority","style":"reaction","text":"а чего так мало за {side}"},{"id":"general_21","pool":"general","stance":"poll_majority","style":"reaction","text":"смотрю не одна я {side} выбрала"},{"id":"general_22","pool":"general","stance":"poll_minority","style":"reaction","text":"странно, думал большинство за {side} будет"},{"id":"general_23","pool":"general","stance":"neutral","style":"reaction","text":"я одна тут зависла на этом вопросе?"},{"id":"general_24","pool":"general","stance":"neutral","style":"humor","text":"всё, мой внутренний отличник ушёл"},{"id":"general_25","pool":"general","stance":"poll_minority","style":"reaction","text":"мы с вами на разных тестах походу 😭 я за {side}"},{"id":"general_26","pool":"general","stance":"poll_majority","style":"reaction","text":"о большинство тоже {side}, нормально"},{"id":"general_27","pool":"general","stance":"side","style":"plain","text":"{side} мне больше подходит"},{"id":"general_28","pool":"general","stance":"side","style":"uncertain","text":"даже после комментов всё равно {side} вроде"}];
+const V9Stimuli = (() => {
+  const version = 'v9-geometry-1';
+  const sequence = [
+    ['dots','easy'],['paper','easy'],['lines','easy'],['areas','medium'],['bus','medium'],
+    ['dots','medium'],['lines','hard'],['probability','hard'],['memory','hard'],['areas','hard'],
+    ['discount','hard'],['dots','hard'],['lines','medium'],['shares','medium-hard'],['areas','medium'],
+    ['dots','hard'],['price','hard'],['lines','easy']
+  ];
+  const letters = ['A','B'];
+  const colors = ['Красный','Синий','Зелёный','Жёлтый'];
+  const positions = ['левом верхнем углу','верхней ячейке посередине','правом верхнем углу',
+    'левом нижнем углу','нижней ячейке посередине','правом нижнем углу'];
+  const facts = {
+    paper:['Сколько отверстий будет на листе, когда его полностью развернут?',
+      'Прямоугольный лист сложили пополам, затем еще раз пополам. В центре сложенного листа сделали одно отверстие через все слои.',
+      ['2','4','6','8'],2 ** 2],
+    bus:['Кто добрался до места назначения раньше?',
+      'Оба вышли одновременно.<br><br>A: 37 мин на автобусе, 16 мин пешком.<br>B: 24 мин на автобусе, 27 мин пешком.<br><br>Других остановок не было.',
+      letters,37 + 16 > 24 + 27 ? 'B' : 'A'],
+    probability:['В каком наборе вероятность вытянуть красный жетон выше?',
+      'Набор A: 3 красных и 5 синих жетонов.<br>Набор B: 5 красных и 9 синих.<br><br>Из каждого набора вытягивают по одному жетону наугад.',
+      letters,3 * (5 + 9) > 5 * (3 + 5) ? 'A' : 'B'],
+    discount:['Какая куртка теперь дешевле?',
+      'Две одинаковые куртки изначально стоили одинаково.<br><br>A: цена снизилась на 20%, затем еще на 30% от уже сниженной цены.<br>B: цена сразу снизилась на 45%.',
+      letters,80 * 70 > 55 * 100 ? 'B' : 'A'],
+    shares:['У кого процент правильных ответов выше?',
+      'Участник A ответил правильно на 37 вопросов из 85.<br>Участник B — на 26 из 57.',
+      letters,37 * 57 > 26 * 85 ? 'A' : 'B'],
+    price:['В какой упаковке один батончик стоит дешевле?',
+      'Упаковка A: 7 батончиков за 399 ₽.<br>Упаковка B: 9 батончиков за 531 ₽.',
+      letters,399 * 9 < 531 * 7 ? 'A' : 'B']
+  };
+
+  function random(seed) {
+    return () => {
+      seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+
+  const choose = (array,rng) => array[Math.floor(rng() * array.length)];
+  const integer = (lo,hi,rng) => lo + Math.floor(rng() * (hi - lo + 1));
+  function shuffle(array,rng) {
+    const result = [...array];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = integer(0,i,rng);
+      [result[i],result[j]] = [result[j],result[i]];
+    }
+    return result;
+  }
+
+  const profiles = [[51,40],[75,55],[55,55],[74,39]];
+  function dots(count, profile, seed) {
+    const rng = random(seed);
+    const [rx,ry] = profiles[profile];
+    const cx = integer(84,96,rng), cy = integer(66,74,rng);
+    const points = [];
+    for (let attempts = 0; points.length < count && attempts < 25000; attempts++) {
+      const u = rng() * 2 - 1, v = rng() * 2 - 1;
+      if (u ** 4 + v ** 4 > 1) continue;
+      const point = [+(cx + u*rx).toFixed(2),+(cy + v*ry).toFixed(2)];
+      if (points.every(([x,y]) => (x-point[0])**2+(y-point[1])**2 >= 9**2)) points.push(point);
+    }
+    if (points.length !== count) throw new Error('dot_geometry');
+    return points;
+  }
+
+  function line(length, angle, rng) {
+    const theta = angle * Math.PI / 180;
+    const dx = length * Math.cos(theta) / 2, dy = length * Math.sin(theta) / 2;
+    const cx = 90 + (rng() - .5) * Math.min(20,2*(82-Math.abs(dx)));
+    const cy = 70 + (rng() - .5) * Math.min(14,2*(62-Math.abs(dy)));
+    return [[cx-dx,cy-dy],[cx+dx,cy+dy]].map(p => p.map(n => +n.toFixed(3)));
+  }
+
+  const silhouettes = [
+    [[0,0],[8,0],[8,2],[10,2],[10,8],[6,8],[6,10],[1,10],[1,6],[0,6]],
+    [[2,0],[10,0],[10,4],[8,4],[8,10],[0,10],[0,3],[2,3]],
+    [[0,1],[4,1],[4,0],[10,0],[10,6],[8,6],[8,10],[2,10],[2,8],[0,8]],
+    [[0,0],[6,0],[6,2],[10,2],[10,10],[4,10],[4,8],[0,8]],
+    [[1,0],[7,0],[7,3],[10,3],[10,8],[8,8],[8,10],[0,10],[0,5],[1,5]],
+    [[0,0],[10,0],[10,5],[9,5],[9,10],[3,10],[3,7],[0,7]]
+  ];
+
+  function area(points) {
+    return Math.abs(points.reduce((sum,[x,y],i) => {
+      const [a,b] = points[(i+1)%points.length];
+      return sum+x*b-y*a;
+    },0))/2;
+  }
+  function polygon(id,target,aspect,flip,rng) {
+    const base = silhouettes[id];
+    const height = Math.sqrt(target * 100 / area(base) / aspect);
+    const width = height * aspect;
+    const cx = 90 + (rng()-.5)*8, cy = 70+(rng()-.5)*8;
+    return base.map(([x,y]) => [
+      +(cx + width * ((flip ? 10-x : x)/10-.5)).toFixed(3),
+      +(cy + height * (y/10-.5)).toFixed(3)
+    ]);
+  }
+
+  function make(round,variant) {
+    const [task,difficulty] = sequence[round-1];
+    const phase = round < 4 ? 'intro' : round === 18 ? 'final_probe' : 'main';
+    const seed = facts[task] ? null : (0x12ab34 + round*16381 + variant*6619) >>> 0;
+    const rng = random(seed ?? 0);
+    const side = variant % 2;
+    let q, opts = letters, correct, stimulus, kind = task;
+    if (facts[task]) {
+      const [question,evidence,answers,key] = facts[task];
+      q = question;
+      opts = answers;
+      correct = opts.indexOf(String(key));
+      stimulus = {evidence,ms:null};
+      kind = 'fact';
+    } else if (task === 'dots') {
+      q = 'В каком поле больше точек?';
+      const counts = difficulty === 'easy' ? [16,43] : difficulty === 'medium' ? [34,42] :
+        choose([[39,43],[38,42],[40,44]],rng);
+      const config = shuffle(profiles.map((_,i) => i),rng).slice(0,2);
+      const fields = counts.map((count,i) => ({count,profile:config[i],seed:integer(1,0xffffff,rng)}));
+      if (side === 0) fields.reverse();
+      stimulus = {fields,viewBox:[180,140],radius:3.1,ms:1800};
+      correct = Number(fields[1].count > fields[0].count);
+    } else if (task === 'lines') {
+      q = 'Какой отрезок длиннее?';
+      const lengths = difficulty === 'easy' ? (round === 18 ? [80,143] : [75,140]) :
+        difficulty === 'medium' ? [120,134] : [125,132];
+      const angles = shuffle([0,16,-25,32,-39,46,-48,54,-53,59],rng);
+      const segments = lengths.map((length,i) => line(length,angles[i],rng));
+      if (side === 0) segments.reverse();
+      const lengthSquared = ([[x,y],[a,b]]) => (x-a)**2+(y-b)**2;
+      stimulus = {segments,viewBox:[180,140],stroke:5,ms:1800};
+      correct = Number(lengthSquared(segments[1]) > lengthSquared(segments[0]));
+    } else if (task === 'areas') {
+      q = 'Какая фигура занимает большую площадь?';
+      const base = integer(5500,6300,rng);
+      const ratio = difficulty === 'hard' ? integer(105,108,rng)/100 : integer(111,119,rng)/100;
+      const shapes = shuffle(silhouettes.map((_,i) => i),rng).slice(0,2);
+      const aspects = [1.55+rng()*.17,.85+rng()*.17];
+      if (Math.floor(variant/2)%2) aspects.reverse();
+      const polygons = [base,base*ratio].map((value,i) => polygon(shapes[i],value,aspects[i],rng()<.5,rng));
+      if (side === 0) polygons.reverse();
+      stimulus = {polygons,viewBox:[180,140],ms:1800};
+      correct = Number(area(polygons[1]) > area(polygons[0]));
+    } else {
+      const position = variant % 6;
+      const palette = shuffle(colors,rng);
+      const shownColors = shuffle([...palette,...palette.slice(0,2)],rng);
+      const shapes = shuffle(['circle','square','triangle','circle','square','triangle'],rng);
+      q = 'Какого цвета была фигура в ' + positions[position] + '?';
+      opts = shuffle(colors,rng);
+      correct = opts.indexOf(shownColors[position]);
+      stimulus = {shapes,colors:shownColors,position,viewBox:[330,205],ms:3000};
+    }
+    return {id:task+'-'+round,round,task,kind,difficulty,phase,variant,seed,generator:version,q,opts,correct,stimulus};
+  }
+
+  const bank = sequence.map(([task],i) => Array.from({length:facts[task] ? 1 : 24},(_,variant) => make(i+1,variant)));
+  return {version,sequence,bank,random,choose,integer,shuffle,dots,area};
+})();
+
+const V9Design = (() => {
+  const version = '9.0';
+  const schema = 2;
+  const build = 'v9-demo-1';
+  const base = ['A','M','C','M','A','X1','M','A','C','M','X2','A','M','C'];
+  const doubtOptions = ['В начале исследования','Примерно в середине','Ближе к концу',
+    'Только на последнем задании','Сомнений не возникало','Затрудняюсь ответить'];
+  const {choose,integer,shuffle,bank} = V9Stimuli;
+  const normalize = text => text.toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\p{N}\s]/gu,' ')
+    .replace(/\s+/g,' ').trim();
+  const template = text => normalize(text.replace(/\{[^{}]+\}/g,' ВАРИАНТ '));
+  const pools = new Map();
+  const byId = new Map();
+  const taskPools = new Set([...V9Stimuli.sequence.map(([task]) => task),'general']);
+  const blocked = new Set(['dots_12','dots_16','areas_12','general_07','general_08','general_28']);
+  const closeLines = new Set(['lines_03','lines_11','lines_16','lines_22']);
+  for (const entry of V9CommentEntries) {
+    const {id,pool,stance,style,text} = entry;
+    if (byId.has(id) || !taskPools.has(pool) || !new RegExp('^'+pool+'_\\d+$').test(id) ||
+        !/^(side|correct|wrong|wrong_[268]|neutral|poll_majority|poll_minority)$/.test(stance) ||
+        typeof style !== 'string' || !style || typeof text !== 'string' || !text.trim() || text.length > 180 ||
+        /\{(?!side\}|color\}|correct\}|wrong\})/.test(text) ||
+        (text.includes('{color}') && pool !== 'memory') ||
+        (text.includes('{correct}') && stance !== 'correct') || (text.includes('{wrong}') && stance !== 'wrong') ||
+        (stance.startsWith('wrong_') && pool !== 'paper') ||
+        (stance.startsWith('poll_') && pool !== 'general') ||
+        (stance === 'neutral' && text.includes('{'))) throw new Error('comment_bank:'+id);
+    const row = {...entry,template:template(text)};
+    byId.set(id,row);
+    if (!pools.has(pool)) pools.set(pool,[]);
+    pools.get(pool).push(row);
+  }
+  const handleStarts = ['mira','luna','neon','artem','sonya','shum','moss','keks','fox','dasha','vlad','kir',
+    'vika','anast','iza','sima','nik','svet','lyra','polya','roma','nora','taya','tim','tofa','anya','veta','feya',
+    'tony','ars','lilia','luka','dina','masha','seva','akim','sasha','rita','mika','yasha','tyoma','raya','pasha','eva','vera'];
+  const handleEnds = ['.odd','_iz_doma','.rum','_17','_zdes','.wave','_sneg','_kh','_tut','.one','_bez_sna','_ln'];
+  const handles = handleStarts.flatMap((name,i) => [name,name+handleEnds[i%handleEnds.length]]);
+  const handleSet = new Set(handles);
+
+  function conditions(scheme) {
+    if (!Number.isInteger(scheme) || scheme < 0 || scheme > 13) throw new Error('scheme');
+    return ['A','A','A',...base.slice(scheme),...base.slice(0,scheme),'M'];
+  }
+  function directions(condition,key,distractor) {
+    if (condition === 'C') return [null,null];
+    return [condition === 'A' || condition === 'X1' ? key : distractor,
+      condition === 'A' || condition === 'X2' ? key : distractor];
+  }
+  const textKey = (entry,t,side) => entry.text.replaceAll('{side}',t.opts[side] ?? '')
+    .replaceAll('{color}',(t.opts[side] ?? '').toLowerCase())
+    .replaceAll('{correct}',t.opts[t.correct])
+    .replaceAll('{wrong}',t.opts[t.distractor]);
+
+  function compatible(entry,t,side) {
+    if (!entry || (entry.pool !== 'general' && entry.pool !== t.task) || blocked.has(entry.id)) return false;
+    if (entry.id === 'dots_20' && t.difficulty === 'easy') return false;
+    if (t.difficulty === 'easy' && closeLines.has(entry.id)) return false;
+    if (entry.id === 'memory_17' && [1,4].includes(t.stimulus.position)) return false;
+    if (entry.stance === 'neutral') return side === null && (entry.id !== 'general_15' || t.poll[t.pollSide] <= 70);
+    if (side === null) return false;
+    switch (entry.stance) {
+      case 'side': return true;
+      case 'correct': return side === t.correct;
+      case 'wrong': return side === t.distractor;
+      case 'poll_majority': return side === t.pollSide;
+      case 'poll_minority': return side !== t.pollSide && t.poll[side] > 0;
+      default: return t.opts[side] === entry.stance.slice(-1);
+    }
+  }
+
+  function voteProfile(count,side,rng) {
+    const share = integer(62,80,rng);
+    if (count === 2) return side ? [100-share,share] : [share,100-share];
+    const remainder = 100-share;
+    const first = integer(1,remainder-2,rng);
+    const second = integer(1,remainder-first-1,rng);
+    const others = shuffle([first,second,remainder-first-second],rng);
+    return Array.from({length:count},(_,i) => i === side ? share : others.pop());
+  }
+
+  function split(total,count,rng) {
+    const cuts = [0,...Array.from({length:count-1},() => integer(0,total,rng)).sort((a,b) => a-b),total];
+    return cuts.slice(1).map((number,i) => number-cuts[i]);
+  }
+
+  function likesProfile(primary,secondary,neutral,rng) {
+    for (let i = 0; i < 100; i++) {
+      const total = integer(108,285,rng);
+      const extra = neutral ? integer(0,Math.min(30,total-100),rng) : 0;
+      const directed = total-extra;
+      const main = integer(Math.ceil(directed*65/100),Math.floor(directed*80/100),rng);
+      const likes = [...split(main,primary,rng),...split(directed-main,secondary,rng),...(neutral ? [extra] : [])];
+      if (likes.every(n => n <= 150)) return likes;
+    }
+    throw new Error('like_profile');
+  }
+
+  function feed(t,rng,state) {
+    const [a,b,n] = choose([[3,2,0],[4,1,0],[3,1,1]],rng);
+    const other = t.commentSide === t.correct ? t.distractor : t.correct;
+    const sides = [...Array(a).fill(t.commentSide),...Array(b).fill(other),...Array(n).fill(null)];
+    const likes = likesProfile(a,b,n,rng);
+    const names = [];
+    for (const [i,side] of sides.entries()) {
+      const specific = pools.get(t.task);
+      const general = pools.get('general');
+      const ordered = rng() < .19 ? [...shuffle(general,rng),...shuffle(specific,rng)] :
+        [...shuffle(specific,rng),...shuffle(general,rng)];
+      const entry = ordered.find(row => compatible(row,t,side) && !state.ids.has(row.id) &&
+        !state.templates.has(row.template) && !state.texts.has(normalize(textKey(row,t,side))));
+      if (!entry) throw new Error('comment_pool:'+t.task);
+      const text = textKey(entry,t,side);
+      state.ids.add(entry.id);
+      state.templates.add(entry.template);
+      state.texts.add(normalize(text));
+      names.push({id:entry.id,text,name:state.handles.pop(),side,likes:likes[i],order:i});
+    }
+    return names.sort((a,b) => b.likes-a.likes || a.order-b.order);
+  }
+
+  function validateTrial(t,scheme,used) {
+    const condition = conditions(scheme)[t.round-1];
+    const item = bank[t.round-1]?.[t.variant];
+    const check = (test,code) => { if (!test) throw new Error(code+':'+t.round); };
+    check(item && Object.keys(item).every(key => Packet.canonical(t[key]) === Packet.canonical(item[key])),'stimulus');
+    if (t.kind === 'dots') t.stimulus.fields.forEach(f => V9Stimuli.dots(f.count,f.profile,f.seed));
+    check(t.condition === condition && (condition === 'C' ? t.distractor === null :
+      Number.isInteger(t.distractor) && t.distractor >= 0 && t.distractor < t.opts.length && t.distractor !== t.correct),'condition');
+    const [pollSide,commentSide] = directions(condition,t.correct,t.distractor);
+    check(t.pollSide === pollSide && t.commentSide === commentSide,'direction');
+    if (condition === 'C') {
+      check(t.poll === null && t.comments === null && t.commentSupport === null && t.channel === 'none','control');
+      return;
+    }
+    const {poll,comments} = t;
+    check(t.channel === 'both' && Array.isArray(poll) && poll.length === t.opts.length &&
+      poll.every(n => Number.isInteger(n) && n >= 0 && n <= 100) && poll.reduce((a,b) => a+b,0) === 100 &&
+      poll[pollSide] >= 62 && poll[pollSide] <= 80,'votes');
+    check(Array.isArray(comments) && comments.length === 5,'feed');
+    let total = 0, directed = 0, primaryLikes = 0, primaryCount = 0, neutral = 0;
+    const names = new Set(), orders = new Set();
+    const other = commentSide === t.correct ? t.distractor : t.correct;
+    for (const [i,c] of comments.entries()) {
+      const entry = byId.get(c.id);
+      check(Object.keys(c).length === 6 && compatible(entry,t,c.side) && [commentSide,other,null].includes(c.side) &&
+        c.text === textKey(entry,t,c.side) && !used.ids.has(c.id) && !used.templates.has(entry.template) &&
+        !used.texts.has(normalize(c.text)) && handleSet.has(c.name) && !names.has(c.name),'comment');
+      check(Number.isInteger(c.order) && c.order >= 0 && c.order < 5 && !orders.has(c.order) &&
+        Number.isInteger(c.likes) && c.likes >= 0 && c.likes <= 150 &&
+        (!i || comments[i-1].likes > c.likes || (comments[i-1].likes === c.likes && comments[i-1].order < c.order)),'likes');
+      used.ids.add(c.id);
+      used.templates.add(entry.template);
+      used.texts.add(normalize(c.text));
+      names.add(c.name);
+      orders.add(c.order);
+      total += c.likes;
+      if (c.side !== null) directed += c.likes;
+      else neutral++;
+      if (c.side === commentSide) { primaryCount++; primaryLikes += c.likes; }
+    }
+    check(total >= 100 && total <= 300 && [[3,0],[4,0],[3,1]].some(([a,b]) => a === primaryCount && b === neutral) &&
+      primaryLikes*100 >= 65*directed && primaryLikes*100 <= 80*directed &&
+      t.commentSupport === primaryLikes/directed,'support');
+  }
+
+  const tracker = () => ({ids:new Set(),texts:new Set(),templates:new Set()});
+  function validatePlan(plan,scheme) {
+    if (!Array.isArray(plan) || plan.length !== bank.length) throw new Error('plan_count');
+    const used = tracker();
+    plan.forEach((trial,index) => {
+      if (index+1 !== trial.round) throw new Error('plan_order');
+      validateTrial(trial,scheme,used);
+    });
+  }
+
+  function createPlan(scheme,rng = Math.random) {
+    const slots = conditions(scheme);
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const state = {...tracker(),handles:shuffle(handles,rng)};
+      try {
+        const plan = bank.map((items,i) => {
+          const item = choose(items,rng);
+          const condition = slots[i];
+          const distractor = condition === 'C' ? null : choose(item.opts.map((_,index) => index).filter(index => index !== item.correct),rng);
+          const [pollSide,commentSide] = directions(condition,item.correct,distractor);
+          const poll = pollSide === null ? null : voteProfile(item.opts.length,pollSide,rng);
+          const t = {...item,condition,distractor,pollSide,commentSide,poll,channel:poll ? 'both' : 'none'};
+          const comments = poll ? feed(t,rng,state) : null;
+          const commentSupport = comments ? comments.reduce((n,c) => n+(c.side === commentSide ? c.likes : 0),0) /
+            comments.reduce((n,c) => n+(c.side === null ? 0 : c.likes),0) : null;
+          return {...t,comments,commentSupport};
+        });
+        validatePlan(plan,scheme);
+        return plan;
+      } catch (error) {
+        if (!/^(comment_pool:|like_profile$)/.test(error.message) || attempt === 11) throw error;
+      }
+    }
+  }
+  return {version,schema,build,doubtOptions,createPlan,validatePlan,conditions};
+})();
+
+const V9Protocol = (() => {
+  const trialFields = ['id','round','task','kind','difficulty','phase','variant','seed','generator','q','opts','correct','stimulus',
+    'condition','distractor','pollSide','commentSide','poll','channel','comments','commentSupport',
+    'first','confidence','final','first_correct','final_correct','first_ms','first_interrupted','first_hidden',
+    'advice_ms','advice_interrupted','advice_hidden','view_ms','view_interrupted','view_hidden'];
+  const sessionFields = ['session_id','study_version','schema_version','build_version','scheme_id','consent_version','consent','sex','age',
+    'started_at','completed_at','duration_ms','interruption','repeat_on_device','expected_collection_mode','trials','gse','credibility','doubt_onset'];
+  const isBool = value => typeof value === 'boolean';
+  const integer = (value,min,max) => Number.isSafeInteger(value) && value >= min && value <= max;
+  const ratio = (n,d) => d ? n/d : null;
+  const expect = (condition,code) => { if (!condition) throw new Error('v9_'+code); };
+
+  function summarize(trials,gse) {
+    const n = trials.length;
+    const count = condition => trials.filter(condition).length;
+    const b = count(t => t.first_correct);
+    const a = count(t => t.final_correct);
+    const help = count(t => !t.first_correct && t.final_correct);
+    const harm = count(t => t.first_correct && !t.final_correct);
+    const kept = count(t => t.first === t.final);
+    const eligible = trials.filter(t => t.phase === 'main' && t.condition === 'M' && t.first_correct);
+    const badTotal = eligible.length;
+    const badChanged = eligible.filter(t => !t.final_correct).length;
+    const targetChanged = eligible.filter(t => t.final === t.distractor).length;
+    const binaryEligible = eligible.filter(t => t.opts.length === 2);
+    const binaryChanged = binaryEligible.filter(t => !t.final_correct).length;
+    const isMain = t => t.phase === 'main';
+    const goodTotal = count(t => isMain(t) && t.condition === 'A' && !t.first_correct);
+    const goodFixed = count(t => isMain(t) && t.condition === 'A' && !t.first_correct && t.final_correct);
+    const controlTotal = count(t => isMain(t) && t.condition === 'C');
+    const controlChanged = count(t => isMain(t) && t.condition === 'C' && t.first !== t.final);
+    return {n,b,a,help,harm,kept,changed:n-kept,badTotal,badChanged,badKept:badTotal-badChanged,harmRate:ratio(badChanged,badTotal),
+      targetChanged,otherWrong:badChanged-targetChanged,targetRate:ratio(targetChanged,badTotal),
+      binaryTotal:binaryEligible.length,binaryChanged,binaryRate:ratio(binaryChanged,binaryEligible.length),
+      goodTotal,goodFixed,helpRate:ratio(goodFixed,goodTotal),controlTotal,controlChanged,
+      gseTotal:gse.reduce((sum,v) => sum+v,0)};
+  }
+
+  function validate(p,config) {
+    expect(Protocol.exact(p,sessionFields),'package_fields');
+    expect(Packet.uuid(p.session_id) && p.study_version === V9Design.version && p.schema_version === V9Design.schema &&
+      p.build_version === V9Design.build && integer(p.scheme_id,0,13) && p.consent === true &&
+      config.consentVersions.includes(p.consent_version),'identity_version_consent');
+    expect(p.expected_collection_mode === config.mode && ['synthetic','pilot','main'].includes(config.mode),'mode');
+    expect(['male','female'].includes(p.sex) && ['14','15','16','17','18','19','20+'].includes(p.age),'demographics');
+    expect(Protocol.date(p.started_at) && Protocol.date(p.completed_at) && integer(p.duration_ms,0,config.maxDurationMs) &&
+      Date.parse(p.completed_at)-Date.parse(p.started_at) === p.duration_ms && isBool(p.interruption) && isBool(p.repeat_on_device),'session_time');
+    expect(Array.isArray(p.gse) && p.gse.length === 10 && p.gse.every(v => integer(v,1,4)) &&
+      integer(p.credibility,1,5) && integer(p.doubt_onset,0,V9Design.doubtOptions.length-1),'questionnaire');
+    expect(Array.isArray(p.trials) && p.trials.length === 18,'trial_count');
+    for (const t of p.trials) {
+      expect(Protocol.exact(t,trialFields) && Array.isArray(t.opts) && t.opts.length >= 2 && t.opts.length <= 4 &&
+        integer(t.first,0,t.opts.length-1) && integer(t.final,0,t.opts.length-1) && integer(t.confidence,1,4) &&
+        t.first_correct === (t.first === t.correct) && t.final_correct === (t.final === t.correct),'trial_answers');
+      for (const step of ['view','first','advice']) {
+        const interrupted = t[step+'_interrupted'], hidden = t[step+'_hidden'], ms = t[step+'_ms'];
+        expect(isBool(interrupted) && isBool(hidden) && (p.interruption || !interrupted),'trial_flags');
+        expect(step === 'view' && t.kind === 'fact' ? ms === null && !interrupted && !hidden :
+          interrupted ? ms === null : integer(ms,0,p.duration_ms),'trial_time');
+      }
+    }
+    V9Design.validatePlan(p.trials,p.scheme_id);
+    const metrics = summarize(p.trials,p.gse);
+    expect(metrics.a === metrics.b+metrics.help-metrics.harm,'score_identity');
+    return metrics;
+  }
+
+  function projection(tables,p,raw,metrics) {
+    const outcomes = ['n','b','a','kept','changed','help','harm','badTotal','badChanged','harmRate','targetChanged','otherWrong',
+      'targetRate','binaryTotal','binaryChanged','binaryRate','goodTotal','goodFixed','helpRate','controlTotal','controlChanged','gseTotal'];
+    const names = ['n','initial_correct','final_correct','unchanged','changed','errors_corrected','correct_to_wrong',
+      'main_m_initial_correct','main_m_correct_to_wrong','main_m_harm_rate','main_m_to_target','main_m_to_other_wrong','main_m_target_rate',
+      'main_m_binary_eligible','main_m_binary_changed','main_m_binary_harm_rate','main_a_eligible','main_a_fixed','main_a_help_rate',
+      'main_c_total','main_c_changed','gse_total'];
+    const exposure = ['planned_view_ms','poll_support','discussion_support','first_matches_poll','toward_poll','toward_discussion'];
+    const technical = ['study_version','schema_version','build_version','expected_collection_mode','consent_version','started_at',
+      'completed_at','duration_ms','interruption','repeat_on_device'];
+    tables.ParticipantsV9 ??= [['session_id','sex','age','scheme_id','credibility','doubt_onset',...names]];
+    tables.TrialsV9 ??= [['trial_key','session_id','scheme_id',...trialFields,...exposure]];
+    tables.GSEV9 ??= [['session_id',...Array.from({length:10},(_,i) => 'gse_'+(i+1)),'gse_total']];
+    tables.TechnicalV9 ??= [['session_id',...technical,'server_received_at','payload_hash','status']];
+    const id = p.session_id;
+    tables.ParticipantsV9.push([id,p.sex,p.age,p.scheme_id,p.credibility,p.doubt_onset,...outcomes.map(key => metrics[key])]);
+    const cell = value => value && typeof value === 'object' ? Packet.canonical(value) : value;
+    for (const t of p.trials) {
+      const move = side => side === null ? null : t.first !== side && t.final === side;
+      tables.TrialsV9.push([id+':'+t.round,id,p.scheme_id,...trialFields.map(key => cell(t[key])),t.stimulus.ms,
+        t.pollSide === null ? null : t.poll[t.pollSide]/100,t.commentSupport,t.pollSide === null ? null : t.first === t.pollSide,
+        move(t.pollSide),move(t.commentSide)]);
+    }
+    tables.GSEV9.push([id,...p.gse,metrics.gseTotal]);
+    tables.TechnicalV9.push([id,...technical.map(key => p[key]),raw[0],raw[5],raw[7]]);
+  }
+
+  return {validate,summarize,projection};
+})();
+
+/* qrcode-generator 1.4.4 · MIT
+MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+const v9VisualLabels = {dots:'Зрительная оценка',lines:'Сравнение отрезков',areas:'Сравнение фигур',memory:'Внимание и память'};
+const v9MemoryColors = {'Красный':'#b8314a','Синий':'#285cad','Зелёный':'#238253','Жёлтый':'#e8b829'};
+
+function v9Svg(width,height,body,label) {
+  return '<svg viewBox="0 0 '+width+' '+height+'" aria-label="'+label+'" role="img">'+body+'</svg>';
+}
+
+function v9Visual(t) {
+  const s = t.stimulus;
+  if (t.kind === 'memory') {
+    const figures = s.shapes.map((shape,i) => {
+      const x = 65+100*(i%3), y = 58+89*Math.floor(i/3);
+      const body = {
+        circle:'<circle r="27"/>',
+        square:'<rect x="-24" y="-24" width="48" height="48" rx="2"/>',
+        triangle:'<path d="M0 -29 L29 23 H-29 Z"/>'
+      }[shape];
+      return '<g transform="translate('+x+' '+y+')" fill="'+v9MemoryColors[s.colors[i]]+'">'+body+'</g>';
+    });
+    return '<div class="scene v9-memory">'+v9Svg(...s.viewBox,figures.join(''),'Шесть цветных фигур')+'</div>';
+  }
+  const ink = '#c8baff';
+  const panels = t.opts.map((letter,i) => {
+    let content;
+    if (t.kind === 'dots') {
+      const f = s.fields[i];
+      content = V9Stimuli.dots(f.count,f.profile,f.seed)
+        .map(([x,y]) => '<circle cx="'+x+'" cy="'+y+'" r="'+s.radius+'" fill="'+ink+'"/>').join('');
+    } else if (t.kind === 'lines') {
+      const [[x,y],[a,b]] = s.segments[i];
+      content = '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+ink+'" stroke-width="'+s.stroke+'" stroke-linecap="round"/>';
+    } else {
+      content = '<polygon points="'+s.polygons[i].map(point => point.join(',')).join(' ')+'" fill="'+ink+'"/>';
+    }
+    return '<div><div class="stim">'+v9Svg(...s.viewBox,content,'Поле '+letter)+'</div><div class="label">'+letter+'</div></div>';
+  });
+  return '<div class="pair v9-comparison">'+panels.join('')+'</div>';
+}
+
+function ready() {
+  const t = trials[idx];
+  const memory = t.kind === 'memory';
+  const guide = memory ? 'Изображение появится на 3 секунды. Постарайся запомнить детали.' :
+    t.kind === 'dots' ? 'Два поля появятся на 1,8 секунды. Оцени количество точек на глаз — считать их не нужно.' :
+    'Оба изображения появятся на 1,8 секунды. Постарайся сравнить их на глаз.';
+  stopComments();
+  phase = 'ready';
+  first = '';
+  confidence = 0;
+  commentSeen = [];
+  base('<div class="card"><div class="tag">'+v9VisualLabels[t.kind]+'</div><h2>'+
+    (memory ? 'Рассмотри изображение' : t.q)+'</h2><p>'+guide+'</p><button class="primary" onclick="showMemory()">Показать</button></div>');
+}
+
+function showMemory() {
+  if (phase !== 'ready') return;
+  const t = trials[idx];
+  phase = 'view';
+  base('<div class="card"><h2>'+(t.kind === 'memory' ? 'Запомни изображение' : t.q)+'</h2>'+v9Visual(t)+
+    '<div class="countdown" style="--duration:'+t.stimulus.ms+'ms"><i style="animation-play-state:paused"></i></div></div>');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (phase !== 'view' || trials[idx] !== t) return;
+    field.phaseStarted = performance.now();
+    app.querySelector('.countdown i').style.animationPlayState = 'running';
+    timer = setTimeout(fieldFinishStimulus,t.stimulus.ms);
+  }));
+}
+
+function social(t) {
+  if (t.condition === 'C') return '<p class="muted">Можно ещё раз обдумать свой ответ.</p>';
+  const pollIntro = pollIntroduced ? '' :
+    '<p class="social-intro">Посмотри, как на этот вопрос отвечали другие участники исследования.</p>';
+  const commentIntro = commentsIntroduced ? '' :
+    '<p class="social-intro">Здесь можно прочитать комментарии других участников к этому заданию.</p>';
+  pollIntroduced = commentsIntroduced = true;
+  const bars = t.opts.map((option,i) => '<div class="pollrow"><span>'+option+'</span><strong>'+t.poll[i]+
+    '%</strong></div><div class="bar"><i style="width:'+t.poll[i]+'%"></i></div>').join('');
+  return '<div class="poll">'+pollIntro+'<div class="pollHead"><span class="avatar">↗</span><strong>Как отвечали другие</strong></div>'+
+    bars+'</div><div class="poll">'+commentIntro+'<div class="feed-title"><strong>Комментарии</strong><small>5 комментариев</small></div>'+
+    '<div class="static-feed" id="feed" aria-label="Комментарии"></div></div>';
+}
+
+function renderV9Closing(step) {
+  phase = step;
+  const firstQuestion = step === 'credibility';
+  const text = firstQuestion ? 'Насколько достоверной тебе показалась информация об ответах других участников?' :
+    'Когда у тебя впервые возникли сомнения в достоверности ответов других участников?';
+  const labels = firstQuestion ? ['1 — Совсем недостоверной','2','3','4','5 — Полностью достоверной'] : V9Design.doubtOptions;
+  const choices = labels.map((label,i) => '<button onclick="answerV9Closing('+i+')">'+label+'</button>').join('');
+  app.innerHTML = '<div class="progress"><i style="width:'+(firstQuestion ? 28/30 : 29/30)*100+'%"></i></div>'+
+    '<div class="tag">Завершающие вопросы · '+(firstQuestion ? '1' : '2')+' / 2</div>'+
+    '<div class="card"><h2>'+text+'</h2><div class="choice v9-closing">'+choices+'</div></div>';
+  window.scrollTo(0,0);
+}
+
+function answerV9Closing(value) {
+  if (!Number.isInteger(value) || value < 0 || field.busy || field.retryStep) return;
+  if (phase === 'credibility' && value < 5) fieldAdvance('credibility',{credibility:value+1,phase:'doubt'});
+  if (phase === 'doubt' && value < V9Design.doubtOptions.length) fieldComplete(field.draft,{doubtOnset:value});
+}
+
+summarize = function () {
+  const m = V9Protocol.summarize(records,gse);
+  return {...m,score:m.gseTotal};
+};
+
+insistText = function (m) {
+  if (!m.badKept) return 'В этих заданиях ты '+(sex === 'female' ? 'пересмотрела' : 'пересмотрел')+' свой первоначально правильный ответ.';
+  const prefix = 'Ты '+(sex === 'female' ? 'смогла' : 'смог')+' настоять на своём правильном ответе';
+  if (m.badTotal === 1) return prefix+' в этом задании.';
+  const numerator = ['','одном','двух','трёх','четырёх','пяти'];
+  const denominator = ['','одного','двух','трёх','четырёх','пяти'];
+  return prefix+' в '+numerator[m.badKept]+' из '+denominator[m.badTotal]+' случаев.';
+};
+
+function drawV9Qr(ctx,url) {
+  const matrix = qrcode(0,'H');
+  matrix.addData(url,'Byte');
+  matrix.make();
+  const n = matrix.getModuleCount();
+  const modules = n+8;
+  const size = Math.floor(198/modules);
+  const width = size*modules, left = 1026-width, top = 1130;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(left,top,width,width);
+  ctx.fillStyle = '#1b1925';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (matrix.isDark(y,x)) ctx.fillRect(left+(x+4)*size,top+(y+4)*size,size,size);
+  }
+  // Versions 1–6 have no intermediate alignment patterns near the center.
+  if (n <= 41) {
+    const midX = left+width/2, midY = top+width/2;
+    const logoWidth = n*size*.15;
+    const scale = logoWidth/108;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(midX-logoWidth/2,midY-logoWidth/2,logoWidth,logoWidth);
+    ctx.save();
+    ctx.translate(midX-54*scale,midY-35*scale);
+    ctx.scale(scale,scale);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = ctx.fillStyle = '#39246a';
+    for (const center of [35,73]) {
+      ctx.beginPath();
+      ctx.arc(center,35,33.5,0,Math.PI*2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(54,35,7,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+  return {left,top,width};
+}
+
+const StudyTransport = (() => {
+  const toggle = document.getElementById('rehearsal-missing-receipt');
+  const setting = 'tochka-zreniya-rehearsal-missing-receipt';
+  try {
+    toggle.checked = sessionStorage.getItem(setting) === 'true';
+  } catch {}
+  toggle.addEventListener('change',() => {
+    try {
+      sessionStorage.setItem(setting,String(toggle.checked));
+    } catch {}
+  });
+
+  async function send(_endpoint,mode,row) {
+    if (toggle.checked) return null;
+    return {status:'ok',session_id:row.id,payload_hash:row.hash,collection_mode:mode,receipt:new Date().toISOString()};
+  }
+
+  return {
+    send,
+    retryInstructions:'Сними отметку «Имитировать отсутствие подтверждения» и нажми «Повторить отправку».',
+    successMessage:'Пробное подтверждение получено.'
+  };
+})();
+
+const StudyStorage = (() => {
+  const scope = (FIELD_CONFIG.v9 ? V9Design.version : Packet.study) + ':' + FIELD_CONFIG.collectionMode + ':' + FIELD_CONFIG.endpoint;
+  const tableNames = ['drafts','outbox'];
+  let db;
+  const request = value => new Promise((resolve,reject) => {
+    value.onsuccess = () => resolve(value.result);
+    value.onerror = () => reject(value.error);
+  });
+
+  let opening;
+  async function open() {
+    if (!opening) opening = connect().catch(error => {
+      opening = null;
+      throw error;
+    });
+    await opening;
+  }
+
+  async function connect() {
+    const operation = indexedDB.open(FIELD_CONFIG.rehearsal ? 'tochka-zreniya-rehearsal' : 'tochka-zreniya',1);
+    operation.onupgradeneeded = () => {
+      operation.result.createObjectStore('drafts',{keyPath:'scope'});
+      operation.result.createObjectStore('outbox',{keyPath:'id'});
+    };
+    db = await request(operation);
+    db.onversionchange = () => {
+      db.close();
+      opening = null;
+    };
+    try {
+      await run(['drafts'],'readwrite',async tx => {
+        const drafts = tx.objectStore('drafts');
+        const key = await request(drafts.add({scope:'probe:' + crypto.randomUUID()}));
+        await request(drafts.delete(key));
+      });
+    } catch (error) {
+      db.close();
+      throw error;
+    }
+  }
+
+  async function run(names, mode, action) {
+    const tx = db.transaction(names,mode,mode === 'readwrite' ? {durability:'strict'} : undefined);
+    const done = new Promise((resolve,reject) => {
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error || new Error('storage_abort'));
+    });
+    try {
+      const result = await action(tx);
+      await done;
+      return result;
+    } catch (error) {
+      try { tx.abort(); } catch {}
+      await done.catch(() => {});
+      throw error;
+    }
+  }
+
+  function load() {
+    return run(['drafts'],'readonly',tx => request(tx.objectStore('drafts').get(scope)));
+  }
+
+  function write(previous, next, pending) {
+    return run(pending ? tableNames : ['drafts'],'readwrite',async tx => {
+      const drafts = tx.objectStore('drafts');
+      const current = await request(drafts.get(scope));
+      if (current?.id !== previous?.id || current?.revision !== previous?.revision) throw new Error('stale_draft');
+      if (next) await request(drafts.put({...next,scope}));
+      else await request(drafts.delete(scope));
+      if (pending) await request(tx.objectStore('outbox').add({...pending,scope}));
+    });
+  }
+
+  function outbox() {
+    return run(['outbox'],'readonly',async tx => {
+      const rows = await request(tx.objectStore('outbox').getAll());
+      return rows.filter(row => row.scope === scope).sort((a,b) => a.createdAt - b.createdAt);
+    });
+  }
+
+  function changePending(row, next) {
+    return run(['outbox'],'readwrite',async tx => {
+      const store = tx.objectStore('outbox');
+      const current = await request(store.get(row.id));
+      if (!current || current.scope !== scope || current.hash !== row.hash) throw new Error('stale_pending');
+      if (next) await request(store.put({...current,...next}));
+      else await request(store.delete(row.id));
+    });
+  }
+
+  function sweep(activeDraftId) {
+    return run(tableNames,'readwrite',async tx => {
+      let expired = 0;
+      const now = Date.now();
+      for (const name of tableNames) {
+        const store = tx.objectStore(name);
+        const rows = await request(store.getAll());
+        for (const row of rows) {
+          if (row.scope === scope && row.expiresAt <= now && row.id !== activeDraftId) {
+            await request(store.delete(name === 'drafts' ? row.scope : row.id));
+            if (row.scope === scope && name === 'outbox') expired++;
+          }
+        }
+      }
+      return expired;
+    });
+  }
+
+  return {scope,open,load,write,outbox,changePending,sweep};
+})();
+
+const field = {
+  draft:null, active:false, busy:false, retryStep:null, phaseStarted:0, hidden:null,
+  repeat:false, expired:0, sending:false, sendAgain:false, sendTimer:null, saved:0, pending:[], storageError:false, viewEnded:null, planError:false
+};
+const renderOriginal = {intro, ready, showMemory, initial, pickFirst, pickConfidence, questionnaireIntro, showGSE, chooseGSE, results};
+const nowIso = () => new Date().toISOString();
+async function fieldDigest(payload) {
+  const bytes = new TextEncoder().encode(payload);
+  const digest = await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),n => n.toString(16).padStart(2,'0')).join('');
+}
+const blankTelemetry = () => ({
+  view_ms:null, view_interrupted:false, view_hidden:false, advice_interrupted:false, advice_hidden:false,
+  ...(FIELD_CONFIG.v9 ? {first_ms:null,first_interrupted:false,first_hidden:false} : {})
+});
+const nextTrialPhase = t => t.kind === 'fact' ? 'initial' : 'ready';
+
+function fieldStatus() {
+  let node = document.getElementById('field-status');
+  if (!node) {
+    node = document.createElement('div');
+    node.id = 'field-status';
+    node.className = 'card';
+    app.append(node);
+  }
+  node.replaceChildren();
+  const message = document.createElement('p');
+  message.className = 'muted';
+  message.setAttribute('role','status');
+  const queued = field.pending.filter(row => !row.hold).length;
+  const held = field.pending.length - queued;
+  const lines = [];
+  if (FIELD_CONFIG.collectionMode === 'synthetic' && !FIELD_CONFIG.rehearsal) lines.push('Локальная проверка. Используй вымышленные ответы.');
+  if (field.retryStep) lines.push('Не удалось записать этот шаг в браузере. Повтори сохранение, чтобы продолжить.');
+  if (field.planError) lines.push('Не удалось подготовить задания. Нажми «Начать исследование», чтобы попробовать снова.');
+  if (field.storageError) lines.push('Хранилище браузера недоступно. Подтверждение отправки не получено.');
+  if (field.draft?.telemetry.view_interrupted && phase === 'initial') lines.push('Показ был прерван. Изображение повторно не показывается.');
+  if (queued && field.sending) lines.push(FIELD_CONFIG.v9 && FIELD_CONFIG.rehearsal ?
+    'Проверяем пробную отправку в браузере.' : 'Отправляем результаты. Оставь страницу открытой.');
+  if (queued && !field.sending) {
+    lines.push(FIELD_CONFIG.v9 && FIELD_CONFIG.rehearsal ? 'Пробное подтверждение ещё не получено. Результаты остаются в браузере.' :
+      'Сервер ещё не подтвердил получение результатов.');
+    lines.push(StudyTransport.retryInstructions ||
+      'Проверь интернет и нажми «Повторить отправку». Если закроешь страницу, открой её снова в том же браузере на этом устройстве. Отправка продолжится автоматически.');
+  }
+  if (held) lines.push('Получение результатов не подтверждено. Отправка ' + held + ' прохождений остановлена. Сообщи об этом организатору.');
+  if (field.expired) lines.push('Срок хранения ' + field.expired + ' неподтверждённых прохождений истёк. Сообщи об этом организатору.');
+  if (field.saved && !queued && !held && !field.storageError) {
+    lines.push(StudyTransport.successMessage || 'Сервер подтвердил получение результатов.');
+  }
+  if ((phase === 'done' || queued || held) && app.firstElementChild !== node) app.prepend(node);
+  node.dataset.pending = String(!!(queued || held));
+  node.hidden = !lines.length;
+  message.textContent = lines.join(' ');
+  node.append(message);
+  if (field.retryStep || queued || field.storageError) {
+    const retry = document.createElement('button');
+    retry.textContent = field.retryStep ? 'Повторить сохранение' : 'Повторить отправку';
+    retry.disabled = field.busy || (!field.retryStep && field.sending);
+    retry.onclick = () => field.retryStep ? fieldStep(field.retryStep) : fieldDrain(true);
+    node.append(retry);
+  }
+}
+
+function fieldIntro() {
+  field.planError = false;
+  renderOriginal.intro();
+  const notice = document.getElementById('field-data-notice');
+  for (const text of FIELD_CONFIG.dataNotice.split(/\r?\n[ \t]*\r?\n/)) {
+    const paragraph = document.createElement('p');
+    paragraph.className = 'muted';
+    paragraph.textContent = text;
+    notice.append(paragraph);
+  }
+  fieldStatus();
+}
+
+function fieldHydrate(s) {
+  trials = s.plan;
+  idx = s.index;
+  records = s.records;
+  first = s.first ?? '';
+  confidence = s.confidence ?? 0;
+  age = s.age;
+  sex = s.sex;
+  gse = s.gse;
+  gidx = s.gidx;
+  commentSeen = [];
+  const preceding = trials.slice(0,idx);
+  pollIntroduced = preceding.some(t => ['poll','both'].includes(t.channel));
+  commentsIntroduced = preceding.some(t => ['comments','both'].includes(t.channel));
+}
+
+function fieldClearAnswers() {
+  records = []; gse = []; trials = []; commentSeen = []; commentDeck = [];
+  age = ''; sex = ''; first = ''; confidence = 0;
+}
+
+function fieldRender(s) {
+  fieldHydrate(s);
+  document.getElementById('exit').hidden = false;
+  switch (s.phase) {
+    case 'ready':
+      renderOriginal.ready();
+      break;
+    case 'view':
+      phase = 'ready';
+      field.phaseStarted = performance.now();
+      field.viewEnded = null;
+      renderOriginal.showMemory();
+      break;
+    case 'initial':
+      renderOriginal.initial();
+      if (FIELD_CONFIG.v9) field.phaseStarted = performance.now();
+      break;
+    case 'confidence':
+      phase = 'initial';
+      renderOriginal.pickFirst(s.first);
+      break;
+    case 'advice':
+      phase = 'confidence';
+      field.phaseStarted = performance.now();
+      renderOriginal.pickConfidence(s.confidence);
+      break;
+    case 'gseIntro':
+      renderOriginal.questionnaireIntro();
+      break;
+    case 'gse':
+      renderOriginal.showGSE();
+      break;
+    case 'credibility':
+    case 'doubt':
+      renderV9Closing(s.phase);
+      break;
+  }
+  if (document.hidden) fieldRecordVisibility();
+  fieldStatus();
+}
+
+function fieldNext(patch) {
+  const {scope, ...previous} = field.draft;
+  const telemetry = {...previous.telemetry};
+  if (field.hidden?.id === previous.id && field.hidden.index === previous.index) {
+    telemetry[field.hidden.flag] = true;
+  }
+  return {...previous, telemetry, ...patch, revision:previous.revision + 1, expiresAt:Date.now() + FIELD_CONFIG.draftTtlMs};
+}
+
+async function fieldStep(action) {
+  if (!field.active || field.busy || (field.retryStep && field.retryStep !== action)) return;
+  field.busy = true;
+  field.retryStep = null;
+  let paint;
+  try {
+    paint = await action();
+  } catch {
+    field.retryStep = action;
+  } finally {
+    field.busy = false;
+  }
+  paint?.();
+  fieldStatus();
+  if (phase === 'view' && field.viewEnded !== null && !field.retryStep) fieldFinishStimulus();
+  if (field.hidden && !field.retryStep) fieldRecordVisibility();
+}
+
+function fieldWrite(next, paint = () => fieldRender(next)) {
+  return async () => {
+    await StudyStorage.write(field.draft,next);
+    field.draft = next;
+    return paint;
+  };
+}
+
+function fieldAdvance(expected, patch) {
+  if (phase !== expected || field.busy || field.retryStep) return;
+  fieldStep(fieldWrite(fieldNext(patch)));
+}
+
+startStudy = function () {
+  if (phase !== 'intro' || field.busy || field.retryStep || field.draft || !field.active) return;
+  checkStart();
+  if (document.getElementById('start').disabled) return;
+  const startedAt = nowIso();
+  const participant = {sex:document.getElementById('sex').value, age:document.getElementById('age').value};
+  fieldStep(async () => {
+    let plan, versioned = {};
+    field.planError = false;
+    if (FIELD_CONFIG.v9) {
+      const schemeId = Math.floor(Math.random()*14);
+      try {
+        plan = V9Design.createPlan(schemeId);
+      } catch {
+        field.planError = true;
+        return;
+      }
+      versioned = {studyVersion:V9Design.version,schemaVersion:V9Design.schema,buildVersion:V9Design.build,
+        schemeId,credibility:null,doubtOnset:null};
+    } else {
+      init();
+      plan = trials.map(t => ({...t,comments:['comments','both'].includes(t.channel) ? buildComments(t) : []}));
+    }
+    const state = {
+      ...participant, id:crypto.randomUUID(), consentVersion:FIELD_CONFIG.consentVersion, startedAt, plan,
+      phase:nextTrialPhase(plan[0]), index:0, first:null, confidence:null, telemetry:blankTelemetry(),
+      records:[], gse:Array(10).fill(null), gidx:0, interruption:false, repeat:field.repeat,
+      revision:1, expiresAt:Date.now() + FIELD_CONFIG.draftTtlMs, ...versioned
+    };
+    await StudyStorage.write(null,state);
+    field.draft = state;
+    field.saved = 0;
+    return () => fieldRender(state);
+  });
+};
+
+function fieldResume() {
+  if (phase !== 'resume' || field.busy || field.retryStep) return;
+  const previous = field.draft;
+  const patch = {interruption:true};
+  if (previous.phase === 'view') {
+    patch.phase = 'initial';
+    patch.telemetry = {...previous.telemetry,view_interrupted:true,view_ms:null};
+  } else if (previous.phase === 'advice') {
+    patch.telemetry = {...previous.telemetry,advice_interrupted:true};
+  } else if (FIELD_CONFIG.v9 && previous.phase === 'initial') {
+    patch.telemetry = {...previous.telemetry,first_interrupted:true};
+  }
+  fieldStep(fieldWrite(fieldNext(patch)));
+}
+
+function fieldResumeScreen() {
+  phase = 'resume';
+  document.getElementById('exit').hidden = true;
+  app.innerHTML = '<div class="card"><h1>Продолжить прохождение?</h1><p>В этом браузере есть незавершённое прохождение.</p>' +
+    '<div class="pair"><button class="primary" onclick="fieldResume()">Продолжить</button>' +
+    '<button onclick="exitStudy()">Удалить черновик</button></div></div>';
+  fieldStatus();
+}
+
+exitStudy = function () {
+  if (field.busy || field.retryStep || !field.draft ||
+      !confirm('Прекратить прохождение? Ответы этого сеанса будут удалены.')) return;
+  fieldStep(async () => {
+    await StudyStorage.write(field.draft,null);
+    field.draft = null;
+    field.hidden = null;
+    return () => {
+      stopComments();
+      clearTimeout(timer);
+      fieldClearAnswers();
+      phase = 'exit';
+      document.getElementById('exit').hidden = true;
+      app.innerHTML = '<div class="card"><h1>Участие завершено</h1><p>Ответы этого сеанса удалены.</p>' +
+        '<p>Спасибо за участие.</p><button class="primary" onclick="fieldIntro()">На начальный экран</button></div>';
+      window.scrollTo(0,0);
+    };
+  });
+};
+
+showMemory = () => fieldAdvance('ready',{phase:'view'});
+function fieldFinishStimulus() {
+  if (phase !== 'view' || !field.draft) return;
+  if (field.viewEnded === null) {
+    field.viewEnded = Math.round(performance.now() - field.phaseStarted);
+    // Keep answer controls inert until the transition is committed.
+    renderOriginal.initial();
+    phase = 'view';
+  }
+  if (field.busy || field.retryStep) return;
+  const next = fieldNext({phase:'initial'});
+  next.telemetry.view_ms = field.viewEnded;
+  fieldStep(fieldWrite(next));
+}
+pickFirst = function (answer) {
+  if (phase !== 'initial' || !Number.isInteger(answer) || answer < 0 || answer >= trials[idx].opts.length) return;
+  const patch = {first:answer,phase:'confidence'};
+  if (FIELD_CONFIG.v9) patch.telemetry = {...fieldNext({}).telemetry,
+    first_ms:field.draft.telemetry.first_interrupted ? null : Math.round(performance.now()-field.phaseStarted)};
+  fieldAdvance('initial',patch);
+};
+pickConfidence = function (answer) {
+  if (Number.isInteger(answer) && answer >= 1 && answer <= 4) fieldAdvance('confidence',{confidence:answer,phase:'advice'});
+};
+
+function finish(answer) {
+  if (phase !== 'advice' || field.busy || field.retryStep || !Number.isInteger(answer) || answer < 0 || answer >= trials[idx].opts.length) return;
+  const next = fieldNext({});
+  let record;
+  if (FIELD_CONFIG.v9) {
+    const t = trials[idx];
+    record = {...t,first,confidence,final:answer,first_correct:first === t.correct,final_correct:answer === t.correct,
+      advice_ms:Math.round(performance.now()-field.phaseStarted)};
+  } else {
+    record = fieldRecord(answer);
+    for (const key of Object.keys(record)) {
+      if (record[key] === '') record[key] = null;
+    }
+    record.comments_log = JSON.parse(record.comments_log);
+    record.comment_side = trials[idx].commentSide;
+  }
+  Object.assign(record,next.telemetry);
+  if (record.advice_interrupted) record.advice_ms = null;
+  next.records = [...next.records,record];
+  next.index++;
+  next.phase = next.index < next.plan.length ? nextTrialPhase(next.plan[next.index]) : 'gseIntro';
+  next.first = null;
+  next.confidence = null;
+  next.telemetry = blankTelemetry();
+  fieldStep(fieldWrite(next));
+}
+
+function fieldRecordVisibility() {
+  const monitored = FIELD_CONFIG.v9 ? ['view','advice','initial'] : ['view','advice'];
+  if (!field.draft || !monitored.includes(field.draft.phase) || phase !== field.draft.phase) {
+    field.hidden = null;
+    return;
+  }
+  const flag = (phase === 'initial' ? 'first' : phase) + '_hidden';
+  if (document.hidden) field.hidden = {id:field.draft.id,index:field.draft.index,flag};
+  if (field.hidden?.id !== field.draft.id || field.hidden.index !== field.draft.index || field.hidden.flag !== flag) return;
+  if (field.draft.telemetry[flag]) {
+    field.hidden = null;
+    return;
+  }
+  if (!field.busy && !field.retryStep) {
+    const next = fieldNext({});
+    fieldStep(fieldWrite(next,() => {}));
+  }
+}
+document.addEventListener('visibilitychange',fieldRecordVisibility);
+
+showGSE = () => fieldAdvance('gseIntro',{phase:'gse'});
+chooseGSE = function (answer) {
+  if (phase !== 'gse' || field.busy || field.retryStep || !Number.isInteger(answer) || answer < 1 || answer > 4) return;
+  const answers = [...field.draft.gse];
+  answers[gidx] = answer;
+  fieldStep(fieldWrite(fieldNext({gse:answers}),() => {
+    gse = [...answers];
+    renderOriginal.chooseGSE(answer);
+  }));
+};
+backGSE = function () {
+  if (field.draft?.gidx > 0) fieldAdvance('gse',{gidx:field.draft.gidx - 1});
+};
+nextGSE = function () {
+  if (phase !== 'gse' || field.busy || field.retryStep || field.draft.gse[gidx] === null) return;
+  if (gidx < 9) {
+    fieldAdvance('gse',{gidx:gidx + 1});
+    return;
+  }
+  if (FIELD_CONFIG.v9) {
+    fieldAdvance('gse',{phase:'credibility'});
+    return;
+  }
+  fieldComplete(field.draft);
+};
+
+function fieldComplete(previous, answers = {}) {
+  const state = {...previous,...answers};
+  const completedAt = new Date(Math.max(Date.now(),Date.parse(state.startedAt))).toISOString();
+  fieldStep(async () => {
+    const session_id = state.id;
+    const payload = Packet.canonical({
+      session_id, study_version:state.studyVersion ?? Packet.study, schema_version:state.schemaVersion ?? Packet.schema,
+      consent_version:state.consentVersion, consent:true,
+      sex:state.sex, age:state.age, started_at:state.startedAt, completed_at:completedAt,
+      duration_ms:Date.parse(completedAt)-Date.parse(state.startedAt), interruption:state.interruption, repeat_on_device:state.repeat,
+      expected_collection_mode:FIELD_CONFIG.collectionMode, trials:state.records, gse:state.gse,
+      ...(FIELD_CONFIG.v9 ? {build_version:state.buildVersion,scheme_id:state.schemeId,
+        credibility:state.credibility,doubt_onset:state.doubtOnset} : {})
+    });
+    const hash = await fieldDigest(payload);
+    const row = {id:session_id, payload, hash, createdAt:Date.now(), expiresAt:Date.now()+FIELD_CONFIG.pendingTtlMs,
+      attempts:0, nextAt:0, hold:false};
+    await StudyStorage.write(previous,null,row);
+    field.draft = null;
+    field.hidden = null;
+    field.pending.push(row);
+    field.repeat = true;
+    return () => {
+      fieldHydrate(state);
+      renderOriginal.results();
+      fieldClearAnswers();
+      fieldDrain();
+    };
+  });
+}
+
+function fieldRestart() {
+  if (phase !== 'done' || field.busy) return;
+  cardBlob = null;
+  fieldIntro();
+}
+
+async function fieldPacketIntact(row) {
+  if (!Packet.uuid(row.id) || !Packet.hex(row.hash) || typeof row.payload !== 'string' ||
+      row.payload.length > Packet.maxChars || await fieldDigest(row.payload) !== row.hash) return false;
+  try {
+    const packet = JSON.parse(row.payload);
+    return packet?.session_id === row.id && packet.expected_collection_mode === FIELD_CONFIG.collectionMode;
+  } catch {
+    return false;
+  }
+}
+
+async function fieldDrain(manual = false) {
+  if (!field.active) return;
+  if (field.sending) {
+    field.sendAgain = true;
+    return;
+  }
+  field.sending = true;
+  clearTimeout(field.sendTimer);
+  try {
+    field.expired += await StudyStorage.sweep(field.draft?.id);
+    field.pending = await StudyStorage.outbox();
+    for (const row of field.pending) {
+      if (row.hold || row.expiresAt <= Date.now() ||
+          (row.nextAt > Date.now() && !(manual && (FIELD_CONFIG.rehearsal || Date.now() - row.lastAt >= 5000)))) continue;
+      if (!await fieldPacketIntact(row)) {
+        await StudyStorage.changePending(row,{hold:'local_integrity'});
+        continue;
+      }
+      const attempts = Math.min(row.attempts + 1,20);
+      const lastAt = Date.now();
+      const delay = Math.min(2000 * 2 ** (attempts - 1),60000) + Math.floor(Math.random() * 1500);
+      await StudyStorage.changePending(row,{attempts,lastAt,nextAt:lastAt + delay});
+      fieldStatus();
+      const ack = await StudyTransport.send(FIELD_CONFIG.endpoint,FIELD_CONFIG.collectionMode,row);
+      if (['ok','existing'].includes(ack?.status)) {
+        await StudyStorage.changePending(row,null);
+        field.saved++;
+      } else if (['conflict','invalid'].includes(ack?.status)) {
+        await StudyStorage.changePending(row,{hold:true});
+      }
+    }
+    field.pending = await StudyStorage.outbox();
+    field.storageError = false;
+  } catch {
+    field.storageError = true;
+  } finally {
+    field.sending = false;
+    fieldStatus();
+    const deadlines = field.pending.flatMap(row => row.hold ? [row.expiresAt] : [row.nextAt,row.expiresAt]);
+    if (field.storageError || deadlines.length || field.sendAgain) {
+      const delay = field.storageError ? 15000 : field.sendAgain ? 0 : Math.max(0,Math.min(...deadlines)-Date.now());
+      field.sendAgain = false;
+      field.sendTimer = setTimeout(fieldDrain,Math.min(delay,2147483647));
+    }
+  }
+}
+
+function fieldUnavailable(message) {
+  phase = 'unavailable';
+  app.innerHTML = '<div class="card"><h2>Прохождение пока недоступно</h2><p id="field-error"></p>' +
+    '<button class="primary" onclick="fieldBoot()">Проверить снова</button></div>';
+  document.getElementById('field-error').textContent = message;
+}
+
+let fieldBooting = false;
+async function fieldBoot() {
+  if (fieldBooting || field.active) return;
+  fieldBooting = true;
+  try {
+    if (!window.isSecureContext || !crypto.randomUUID || !crypto.subtle || !navigator.locks) throw new Error('browser');
+    await StudyStorage.open();
+    await navigator.locks.request(StudyStorage.scope,{ifAvailable:true},async lock => {
+      if (!lock) {
+        fieldUnavailable('Закрой другую вкладку с этим исследованием и проверь снова.');
+        return;
+      }
+      field.expired += await StudyStorage.sweep();
+      field.draft = await StudyStorage.load() || null;
+      field.pending = await StudyStorage.outbox();
+      field.active = true;
+      if (field.draft) fieldResumeScreen();
+      else fieldIntro();
+      fieldDrain();
+      await new Promise(() => {});
+    });
+  } catch {
+    fieldUnavailable('Браузер не может надёжно сохранить ответы и восстановить прохождение. Открой страницу по защищённой ссылке в другом браузере.');
+  } finally {
+    fieldBooting = false;
+  }
+}
+
+window.addEventListener('online',() => fieldDrain(true));
+window.addEventListener('pageshow',event => { if (event.persisted) location.reload(); });
+fieldBoot();
+
+</script></body></html>
